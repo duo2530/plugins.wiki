@@ -53,9 +53,9 @@ disable-model-invocation: true
 
 ## 配套文档
 
-- [feature-map-example/README.md](https://github.com/duo2530/plugins/wiki/Create-verification-feature-map)
-- [feature-map-example/create-note.md](https://github.com/duo2530/plugins/wiki/Create-verification-create-note)
-- [feature-map-example/search.md](https://github.com/duo2530/plugins/wiki/Create-verification-search)
+- [references/feature-map-example/README.md](https://github.com/duo2530/plugins/wiki/Create-verification-feature-map)
+- [references/feature-map-example/create-note.md](https://github.com/duo2530/plugins/wiki/Create-verification-create-note)
+- [references/feature-map-example/search.md](https://github.com/duo2530/plugins/wiki/Create-verification-search)
 
 ---
 

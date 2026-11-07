@@ -51,6 +51,8 @@ Preconditions:
 
 <!-- navigation -->
 
+[返回所属技能](https://github.com/duo2530/plugins/wiki/Create-verification-skill)
+
 ---
 
 [返回中文文档目录](https://github.com/duo2530/plugins/wiki/Home)

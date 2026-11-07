@@ -89,10 +89,9 @@ ts	phase	decision	why	evidence	result
 
 <!-- navigation -->
 
-## 配套文件
+[原文配套脚本目录](https://github.com/duo2530/plugins/tree/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/show-me-your-work/scripts)
 
-- [decision-log-template.tsv](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/show-me-your-work/references/decision-log-template.tsv)
-- [log.sh](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/show-me-your-work/scripts/log.sh)
+[决策日志表头](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/show-me-your-work/references/decision-log-template.tsv)
 
 ---
 

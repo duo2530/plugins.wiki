@@ -24,6 +24,8 @@ Why 为每个可用证据类别启动一个调查代理，各自读取一份来�
 
 <!-- navigation -->
 
+[返回所属技能](https://github.com/duo2530/plugins/wiki/Why)
+
 ---
 
 [返回中文文档目录](https://github.com/duo2530/plugins/wiki/Home)

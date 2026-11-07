@@ -109,18 +109,18 @@ disable-model-invocation: true
 
 ## 配套文档
 
-- [epistemics.md](https://github.com/duo2530/plugins/wiki/Why-epistemics)
-- [investigator-prompt.md](https://github.com/duo2530/plugins/wiki/Why-investigator-prompt)
-- [source-playbook.md](https://github.com/duo2530/plugins/wiki/Why-source-playbook)
-- [synthesizer-prompt.md](https://github.com/duo2530/plugins/wiki/Why-synthesizer-prompt)
-- [sources/code-archaeology.md](https://github.com/duo2530/plugins/wiki/Why-code-archaeology)
-- [sources/databricks.md](https://github.com/duo2530/plugins/wiki/Why-databricks)
-- [sources/datadog.md](https://github.com/duo2530/plugins/wiki/Why-datadog)
-- [sources/incident-postmortem.md](https://github.com/duo2530/plugins/wiki/Why-incident-postmortem)
-- [sources/linear.md](https://github.com/duo2530/plugins/wiki/Why-linear)
-- [sources/notion.md](https://github.com/duo2530/plugins/wiki/Why-notion)
-- [sources/sentry.md](https://github.com/duo2530/plugins/wiki/Why-sentry)
-- [sources/slack.md](https://github.com/duo2530/plugins/wiki/Why-slack)
+- [references/epistemics.md](https://github.com/duo2530/plugins/wiki/Why-epistemics)
+- [references/investigator-prompt.md](https://github.com/duo2530/plugins/wiki/Why-investigator-prompt)
+- [references/source-playbook.md](https://github.com/duo2530/plugins/wiki/Why-source-playbook)
+- [references/synthesizer-prompt.md](https://github.com/duo2530/plugins/wiki/Why-synthesizer-prompt)
+- [references/sources/code-archaeology.md](https://github.com/duo2530/plugins/wiki/Why-code-archaeology)
+- [references/sources/databricks.md](https://github.com/duo2530/plugins/wiki/Why-databricks)
+- [references/sources/datadog.md](https://github.com/duo2530/plugins/wiki/Why-datadog)
+- [references/sources/incident-postmortem.md](https://github.com/duo2530/plugins/wiki/Why-incident-postmortem)
+- [references/sources/linear.md](https://github.com/duo2530/plugins/wiki/Why-linear)
+- [references/sources/notion.md](https://github.com/duo2530/plugins/wiki/Why-notion)
+- [references/sources/sentry.md](https://github.com/duo2530/plugins/wiki/Why-sentry)
+- [references/sources/slack.md](https://github.com/duo2530/plugins/wiki/Why-slack)
 
 ---
 

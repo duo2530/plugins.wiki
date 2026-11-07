@@ -91,7 +91,7 @@ disable-model-invocation: true
 
 ## 配套文档
 
-- [render.md](https://github.com/duo2530/plugins/wiki/Statechart-render)
+- [references/render.md](https://github.com/duo2530/plugins/wiki/Statechart-render)
 
 [原文配套脚本目录](https://github.com/duo2530/plugins/tree/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/statechart/scripts)
 

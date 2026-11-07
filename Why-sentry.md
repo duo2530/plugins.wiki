@@ -11,47 +11,47 @@
 
 1. **确定范围。** 不知道项目标识和组织时调用：
 
-   ```text
+   ```
    find_organizations
    find_projects
    ```
 
 2. **搜索与目标有关的问题。**
 
-   ```text
-   search_issues
+   ```
+   search_issues (natural language, e.g., "errors in PaymentService timeout", "unhandled exceptions in uploadFile")
    ```
 
    可用自然语言，例如 `errors in PaymentService timeout`、`unhandled exceptions in uploadFile`。从目标处理的异常类、函数或类名、检查的错误消息及文件路径构造查询。
 
 3. **按版本和时间收窄。**
 
-   ```text
-   search_issue_events
-   get_issue_tag_values
+   ```
+   search_issue_events (filter by release, time, environment, trace ID, tags)
+   get_issue_tag_values (for an issue, see distribution across versions, users, environments)
    ```
 
    前者按发布版本、时间、环境、trace ID 和标签筛选事件，后者查看问题在版本、用户和环境间的分布。对候选问题检查首次和末次出现时间：消失时间是否吻合发布日期；检查受影响版本：哪些出现问题、哪个修复；检查频率轨迹：是否激增后解决。
 
 4. **读取完整事件背景。**
 
-   ```text
-   get_sentry_resource
+   ```
+   get_sentry_resource (pass a Sentry URL or type+ID)
    ```
 
    传入 Sentry URL 或类型加 ID。调用栈是否经过目标代码？标签和 breadcrumbs 是否匹配防御条件？
 
 5. **查看目标附近发布的版本。**
 
-   ```text
-   find_releases
+   ```
+   find_releases (around the commit date of the target)
    ```
 
    围绕目标提交日期查找，将发布版本与 PR 合并时间交叉核对。
 
 6. **谨慎使用 Seer。**
 
-   ```text
+   ```
    analyze_issue_with_seer
    ```
 
@@ -72,6 +72,8 @@
 - 作者评论或解决说明。
 
 <!-- navigation -->
+
+[返回所属技能](https://github.com/duo2530/plugins/wiki/Why)
 
 ---
 

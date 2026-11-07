@@ -23,56 +23,56 @@ Datadog 保存运行时记录，即生产环境实际发生的事情，而非计
 
 1. **确定所属服务。**
 
-   ```text
-   search_datadog_services
-   search_datadog_service_dependencies
+   ```
+   search_datadog_services (filter by name or team)
+   search_datadog_service_dependencies (see upstream/downstream)
    ```
 
    按名称或团队筛选服务，检查上下游依赖。
 
 2. **优先查仪表板和监控。**
 
-   ```text
-   search_datadog_dashboards
-   search_datadog_monitors
+   ```
+   search_datadog_dashboards (query: feature name, service name, symbol)
+   search_datadog_monitors   (same queries)
    ```
 
    用功能名、服务名、符号查询。覆盖目标时记录查询和阈值。阈值常能回答“为什么限制为 N”。
 
 3. **查看目标附近的指标。**
 
-   ```text
-   search_datadog_metrics
-   get_datadog_metric_context
-   get_datadog_metric
+   ```
+   search_datadog_metrics (by name pattern, e.g., the feature or symbol)
+   get_datadog_metric_context (metadata: description, units, tags)
+   get_datadog_metric (timeseries; "was there a spike around the PR date?")
    ```
 
    按功能或符号模式搜索，读取描述、单位、标签，查看时间序列中 PR 日期附近是否突增。指标轨迹与代码加入或修改时间吻合，是较强支持证据，例如“`payment_timeout` 在 2023-11-03 激增，重试逻辑在 2023-11-06 合并”。
 
 4. **收窄日志，不倾倒原文。**
 
-   ```text
-   search_datadog_logs
-   analyze_datadog_logs
+   ```
+   search_datadog_logs (raw log patterns near the target, set use_log_patterns=true)
+   analyze_datadog_logs (SQL-style aggregations, only when you need counts)
    ```
 
    在目标附近查原始日志模式，设置 `use_log_patterns=true`；仅需要计数时用 SQL 风格聚合。以符号、错误字符串或功能名搜索，**强烈优先限定时间**，例如改动前后各 30 天。
 
 5. **APM span 和跟踪。**
 
-   ```text
-   aggregate_spans
-   search_datadog_spans
-   get_datadog_trace
+   ```
+   aggregate_spans    (stats: "how often does this endpoint fail?")
+   search_datadog_spans (inspect individual spans)
+   get_datadog_trace  (a specific trace ID)
    ```
 
    分别用于端点失败频率等统计、检查单个 span、读取具体 trace ID。适合超时、重试、慢路径和跨服务行为。
 
 6. **事故。**
 
-   ```text
-   search_datadog_incidents
-   get_datadog_incident
+   ```
+   search_datadog_incidents (by title, team, date range)
+   get_datadog_incident     (full detail for a specific incident)
    ```
 
    按标题、团队、日期范围搜索并读取详情。目标是防御性代码时，搜索加入时间附近的事故。时间线写明“为 X 添加防御检查”的记录接近直接证据。
@@ -105,6 +105,8 @@ Datadog 保存运行时记录，即生产环境实际发生的事情，而非计
 - 相关性：对目标原因有什么暗示，关联有多强。
 
 <!-- navigation -->
+
+[返回所属技能](https://github.com/duo2530/plugins/wiki/Why)
 
 ---
 

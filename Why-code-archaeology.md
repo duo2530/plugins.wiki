@@ -23,39 +23,41 @@
 扩展初始提交列表：
 
 ```bash
-# 跨重命名追踪历史
+# History through renames
 git log --follow --oneline -- <file>
 
-# Pickaxe：添加或删除指定原文的提交
+# Pickaxe: commits that added or removed this exact text
 git log -S '<exact_string_from_code>' -- <file>
 
-# 按模式匹配
+# Or for patterns:
 git log -G '<regex>' -- <file>
 
-# 每行由谁在何时写入
+# Who wrote each line and when
 git blame -L <start>,<end> <file>
 
-# 单次提交的完整差异
+# One commit's full diff
 git show <hash>
 
-# 两个版本之间影响该文件的提交
+# Commits between two points affecting this file
 git log <old>..<new> -p -- <file>
 ```
 
 查找其他文档：
 
 ```bash
-# ADR 常放在 docs/adr/ 等目录
+# ADRs often live in docs/adr/ or similar
 rg -l -i 'architecture.decision' --glob '*.md'
 
-# 目标附近的 TODO 与 FIXME
+# TODOs and FIXMEs near the target
 rg -n -C2 '(TODO|FIXME|HACK|XXX|NOTE)' <target_file>
 
-# 相关测试
+# Related tests
 rg -l '<symbol>' --glob '*test*'
 ```
 
 <!-- navigation -->
+
+[返回所属技能](https://github.com/duo2530/plugins/wiki/Why)
 
 ---
 

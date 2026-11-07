@@ -99,6 +99,8 @@ Pele 忽略 Mermaid 的 `theme` 和 `themeVariables`。在 `.pele` 上设置 `--
 
 <!-- navigation -->
 
+[返回所属技能](https://github.com/duo2530/plugins/wiki/Statechart)
+
 ---
 
 [返回中文文档目录](https://github.com/duo2530/plugins/wiki/Home)

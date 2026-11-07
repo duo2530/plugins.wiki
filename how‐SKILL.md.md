@@ -1,36 +1,52 @@
----
+# How：理解运行机制
+
+<!-- provenance -->
+> 简体中文译文 · [原文 `pstack/skills/how/SKILL.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/how/SKILL.md) · 源码版本 `6b0300214a09`
+> 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
+<!-- /provenance -->
+
+```yaml
 name: how
-description: "用于“X 是如何工作的”、更改某物之前的代码走查，以及放置 / 归属 / 分层问题（“这应该放在哪里”、“哪个包拥有这个”、“这是正确的层吗”）。解释子系统架构、运行时流程、入门心智模型。动机请使用 why。"
+description: 用于‘X 如何工作’、修改前的代码走读，以及放置、职责、分层问题，例如‘放哪儿’、‘哪个包负责’、‘层次对吗’。解释子系统架构、运行流程和上手所需的理解；动机问题使用 why。
 disable-model-invocation: true
----
+```
 
-# How
+调查代码库，回答运行机制问题。面向资深工程师初次接手子系统，解释到足以建立工作模型，不写成逐行源码注释。
 
-探索代码库以回答“X 是如何工作的？”这类问题。产出达到高级工程师刚入门某个子系统时所需水平的架构解释，足以建立可用的心智模型，但又不会详尽到读起来像带注释的源代码。
+所有 Task 子代理使用 `subagent_type: generalPurpose`、`readonly: true`。探索代理读取 `pstack-models.mdc` 的 `how explorer`，默认 `grok-4.7-xhigh-fast`；解释代理读取 `how explainer`，默认 `claude-opus-5-5-xhigh`。规则或该行缺失用默认，`auto`、`inherit-parent` 省略 `model`。Task 拒绝标识则用默认并说明；默认也拒绝，用错误消息中同系列最接近有效标识。按 **poteto-mode** 选择推理级别及快速或标准速度。
 
-每次派生都是一个 Task 子代理，`subagent_type: generalPurpose` 且 `readonly: true`。探索者使用 `pstack-models.mdc` 规则中的 `how explorer` 行（默认 `grok-4.7-xhigh-fast`），每个解释者使用 `how explainer` 行（默认 `claude-opus-5-5-xhigh`）。将 `model` 设为该行的值，如果规则或该行缺失，则设为默认值。当值为 `auto` 或 `inherit-parent` 时，不要设置 `model`。如果 Task 工具拒绝某个 slug，请使用默认值并说明这一点。如果它拒绝默认值，请使用其错误消息中同一家族中最接近的有效 slug。根据 **poteto-mode** 技能的 Subagents 部分，为每项任务选择每个子代理的推理级别以及快速或标准速度。
+## 1. 判断复杂度
 
-## 1. 评估复杂度
+范围模糊时先说明理解，再探索，用户可纠正。
 
-如果范围含糊，请说明你的解释并开始探索。用户可以纠正方向。
+- **简单。** 单模块、小工具、具体函数等窄问题，不启动探索代理。直接一个解释代理同时调查和说明，使用 `references/explainer-prompt.md`，去掉探索结果部分，跳到第 4 步。
+- **复杂。** 跨文件、服务的子系统，跨领域功能或完整架构概览，进入第 2 步。
 
-- **简单**（单个模块、一个小工具、一个窄问题，例如“函数 X 是如何工作的”）：不使用探索者。派生一个解释者，在一趟中完成探索和解释，基于 `references/explainer-prompt.md` 构建，但不含探索者发现部分。转到第 4 步。
-- **复杂**（跨多个文件或服务的子系统、横切功能、完整架构概览）：转到第 2 步。
+难以判断时走简单路径。
 
-存疑时，走简单路径。
+## 2. 探索，仅复杂任务
 
-## 2. 探索（仅复杂情况）
+拆成 2–4 个不同子系统角度，同一消息启动全部探索代理，各用填好对应角度的 `references/explorer-prompt.md`。
 
-将问题分解为 2 到 4 个角度，每个角度都是该子系统的一个不同切片。在一条消息中派生所有探索者，每个都带有 `references/explorer-prompt.md` 并填入其角度。
+## 3. 综合，仅复杂任务
 
-## 3. 合成（仅复杂情况）
-
-所有探索者返回后，派生一个解释者，带有 `references/explainer-prompt.md` 并填入每个探索者的发现。
+全部返回后，启动一个解释代理，传 `references/explainer-prompt.md` 及全部探索结果。
 
 ## 4. 呈现
 
-呈现解释者的输出。为了清晰或对话上下文而做的轻微编辑是可以的。不要大幅改写它。
+展示解释代理结果。可轻微润色、补对话背景，不大幅重写。
 
-## 输出格式
+## 输出
 
-解释使用 `references/explainer-prompt.md` 中定义的章节，省略任何不适用的章节：Overview、Key Concepts、How It Works、Where Things Live、Gotchas。
+按解释模板使用概览、关键概念、运行机制、文件位置、注意事项，不适用的章节省略。
+
+<!-- navigation -->
+
+## 配套文档
+
+- [references/explainer-prompt.md](https://github.com/duo2530/plugins/wiki/how%E2%80%90references%E2%80%90explainer%E2%80%90prompt.md)
+- [references/explorer-prompt.md](https://github.com/duo2530/plugins/wiki/how%E2%80%90references%E2%80%90explorer%E2%80%90prompt.md)
+
+---
+
+[返回中文文档目录](https://github.com/duo2530/plugins/wiki/Home)
