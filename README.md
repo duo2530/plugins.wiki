@@ -1,16 +1,22 @@
 # pstack
 
-我是 [poteto](https://x.com/poteto)。我不是总裁也不是 CEO，但我在 Meta、Netflix 和 Cursor 处理过数百万行代码。我也是 React 核心团队成员，参与构建和维护 React Compiler。
+<!-- provenance -->
+> 简体中文译文 · [原文 `pstack/README.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/README.md) · 源码版本 `6b0300214a09` · [Issue #1](https://github.com/duo2530/plugins/issues/1)
+> 文中的操作指令、模型名称和工具要求均译自该版本原文。Wiki 用于阅读；安装或执行技能请使用仓库源文件。
+<!-- /provenance -->
 
-越来越多的人认为 AI 写出的垃圾代码太多了。我同意。我不想让我的团队像二十个垃圾代码艺术家一样交付东西。没有质量的吞吐量不是我想追求的目标。如果你想走得快，先往深里走。
 
-**pstack 就是我的答案。** 这些就是我在 Cursor 每天用来交付高质量代码的同一套技能。它把 cursor 变成一个真正的工程团队。目标不是最大化代码行数，恰恰相反。pstack 帮你写得更少，但质量更高。
+我是 [poteto](https://x.com/poteto)。我不是总裁，也不是 CEO，但我在 Meta、Netflix 和 Cursor 参与过数百万行规模的代码工作。我也是 React 核心团队成员，参与构建和维护 React Compiler。
 
-**pstack 给你无畏的并行能力。** 当你能深入一个 agent 并相信它会写出良好、可验证的代码时，你就能真正有信心地并行工作。用 `poteto-mode` 启动多个 agent，并相信它们会对自己的工作应用严格的工程原则。
+越来越多人觉得 AI 写了太多劣质代码。我同意。我不想让团队变成二十个人一起批量交付垃圾代码。没有质量的产出量不是我的目标。想做得快，先把问题钻研透。
 
-**cursor 给你全世界最好的东西。** 每个前沿模型都有其优势和劣势。在 pstack 中可以使用任何模型。事实上，我的许多技能都使用多模型工作流，以利用每个模型的独特优势。
+**pstack 是我的答案。** 这些就是我每天在 Cursor 交付高质量代码时使用的技能。它把 Cursor 变成真正的工程团队。目标不是增加代码行数，而是用更少的代码获得更高质量。
 
-fork 它。改进它。让它成为你的。欢迎 PR！
+**pstack 让你放心并行。** 能深入单个代理、相信它会写出良好且可验证的代码，才能放心并行工作。用 `poteto-mode` 启动多个代理，相信它们会遵循严谨的工程原则。
+
+**Cursor 让你兼得各家模型所长。** 每个前沿模型都有优缺点。pstack 可搭配任意模型；我的许多技能还采用多模型工作流，发挥不同模型的特长。
+
+Fork、改进，把它变成你自己的工具。欢迎 PR！
 
 ## 安装
 
@@ -18,274 +24,261 @@ fork 它。改进它。让它成为你的。欢迎 PR！
 /add-plugin pstack
 ```
 
-在 claude code 中：
+在 Claude Code 中：
 
 ```bash
 /plugin marketplace add cursor/plugins
 /plugin install pstack@cursor-plugins
 ```
 
-claude code 对第三方市场默认关闭自动更新，所以 pstack 会停留在你安装的版本。要开启自动更新，运行 `/plugin`，打开 **marketplaces** 标签页，选择 `cursor-plugins`，然后选择 **enable auto-update**。要手动更新一次，运行 `claude plugin update pstack@cursor-plugins`。
+Claude Code 默认关闭第三方市场自动更新，因此 pstack 保持在安装版本。要启用，运行 `/plugin`，打开 **marketplaces** 标签页，选择 `cursor-plugins`，再选 **enable auto-update**。单次手动更新使用 `claude plugin update pstack@cursor-plugins`。
 
-claude code 会给插件命令和 agent 加前缀，所以 `/poteto-mode` 是 `/pstack:poteto-mode`。[claude code 适配器](./docs/harness/claude-code.md) 映射了所有其他 cursor 名称。在 claude code 中，`/pstack:setup-pstack` 会把你的模型选择写入 `~/.claude/rules/pstack-models.md`，而需要 cursor 专有功能的步骤（例如 bugbot 或 automations）会被跳过，并附一行说明。
+Claude Code 为插件命令和代理加前缀，因此 `/poteto-mode` 对应 `/pstack:poteto-mode`。[Claude Code 适配器](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/docs/harness/claude-code.md) 列出其他 Cursor 名称的映射。在 Claude Code 中，`/pstack:setup-pstack` 把模型选择写入 `~/.claude/rules/pstack-models.md`；需要 Bugbot 或 Automations 等 Cursor 专属功能的步骤会跳过，并附一行说明。
 
-claude code 安装的是 pstack 的生成副本，包括本 readme 和指南，来自仓库根目录的 [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack)。更改 pstack 后，从仓库根目录运行 `node scripts/generate-pstack-harness-trees.mjs` 并提交结果。生成的副本过期时 CI 会失败。
+Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack) 中生成的 pstack 副本，包含本 README 和指南。修改 pstack 后，从仓库根目录运行 `node scripts/generate-pstack-harness-trees.mjs` 并提交结果。生成副本未同步时，CI 会失败。
 
 ## 开始使用
 
 两步：
 
-1. 运行 [`/setup-pstack`](./skills/setup-pstack/SKILL.md)，选择一个推理预算，并选择你想使用的模型。
-2. 每当你做任何需要严谨性的工作时，使用 [`/poteto-mode`](./skills/poteto-mode/SKILL.md)。
+1. 运行 [`/setup-pstack`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/setup-pstack/SKILL.md)，选择推理预算和模型。
+2. 处理需要严谨性的任务时，使用 [`/poteto-mode`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/SKILL.md)。
 
-第一次来？[pstack 指南](./docs/guide/README.md) 会带你完成第一个真实任务，从设置和提示词到验证和通宵运行。卡住了，或者不确定哪个技能适合？问 [`/poteto-help`](./skills/poteto-help/SKILL.md)。
+初次使用可阅读 [pstack 指南](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/docs/guide/README.md)，从设置、提示词、验证到通宵执行，完成第一个真实任务。遇到困难或不确定技能选择时，询问 [`/poteto-help`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-help/SKILL.md)。
 
-就这样。其他技能是情境性的，mode 技能会在需要时为你使用它们。开箱即用时，mode 按模型优势拆分工作：代码委派（功能、重构、bug 修复、性能、爬坡）交给 grok，而最困难的更改、散文和判断交给 opus 5.5。默认面板是 opus 5.5 / grok。[`/setup-pstack`](./skills/setup-pstack/SKILL.md) 可以更改其中任何一项。
+其他技能按场景使用，模式技能会按需调用。默认按模型优势分工：功能、重构、缺陷修复、性能和持续指标优化等代码任务交给 Grok；最困难的变更、文字写作和判断交给 Opus 5.5。默认评审组合是 Opus 5.5 与 Grok。可通过 [`/setup-pstack`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/setup-pstack/SKILL.md) 调整。
 
 ## 用法
 
-在任务开始时使用 [`/poteto-mode`](./skills/poteto-mode/SKILL.md)。它会读取你的请求，从一组 playbook 中选择，并在步骤需要时运行其他技能。
+任务开始时使用 [`/poteto-mode`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/SKILL.md)。它读取请求、选择操作流程（playbook），并在各步骤按需调用其他技能。
 
-在你输入任务之前从 `/` 菜单中选择 `/poteto-mode`，这样 cursor 会把该技能附加到消息上。
+输入任务前，先在 `/` 菜单选 `/poteto-mode`，让 Cursor 把技能附到消息中。
 
-### 直接用 [`/poteto-mode`](./skills/poteto-mode/SKILL.md)
+### 直接使用 `/poteto-mode`
 
-这个技能是主要捷径。每当我需要 agent 做严谨的工程工作时，我都会用它。它附带二十三个 playbook：
+这是主要入口。我需要代理进行严谨工程工作时就会使用它。它提供二十三套操作流程：
 
+```text
+/poteto-mode 这个 PR 有个隐蔽缺陷：即使空闲，滚动位置也每 750ms 漂移一次。先复现，再修复并验证。
 ```
-/poteto-mode this pr has a subtle bug where the scroll drifts every 750ms even when idle. repro
-first, then fix and verify.
-```
 
-```
-/poteto-mode i'm going to bed. land the stack even if ci flakes. i want everything merged by
-morning.
+```text
+/poteto-mode 我要睡了。即使 CI 偶发失败，也把这组依赖 PR 合并完成。我希望早晨全部合并。
 ```
 
 <details>
-<summary>二十三个 playbook</summary>
+<summary>二十三套操作流程</summary>
 
-| playbook | 用于 |
+| 流程 | 使用场景 |
 |---|---|
-| [investigation](./skills/poteto-mode/playbooks/investigation.md) | 只读问题。x 是如何工作的，y 为什么这样构建，我们确定吗。 |
-| [bug fix](./skills/poteto-mode/playbooks/bug-fix.md) | 复现缺陷，找到根因，并用运行时证据修复。 |
-| [perf](./skills/poteto-mode/playbooks/perf-issue.md) | 追踪测量到的缓慢并基于基线改进。 |
-| [hillclimb](./skills/poteto-mode/playbooks/hillclimb.md) | 针对目标对某一指标进行持续、科学的改进，循环假设并进行前后测量，每个被接受的胜利对应一次提交。 |
-| [runtime forensics](./skills/poteto-mode/playbooks/runtime-forensics.md) | 从插桩诊断实时症状（泄漏、空闲 CPU 空转、故障）。 |
-| [trace forensics](./skills/poteto-mode/playbooks/trace-forensics.md) | 诊断捕获的性能分析产物（cpuprofile、trace、spindump、堆快照）。 |
-| [feature](./skills/poteto-mode/playbooks/feature.md) | 从命名的数据形状构建新行为或更改行为。 |
-| [refactoring](./skills/poteto-mode/playbooks/refactoring.md) | 保持行为不变的结构或形状更改。 |
-| [prototype](./skills/poteto-mode/playbooks/prototype.md) | 一次性草图，以低成本做出设计或行为决策，或通过观察解决经验性分歧。 |
-| [visual parity](./skills/poteto-mode/playbooks/visual-parity.md) | 两个实现之间的像素级精确 UI 等价。 |
-| [authoring a skill](./skills/poteto-mode/playbooks/authoring-a-skill.md) | 编写或编辑 SKILL.md。 |
-| [eval](./skills/poteto-mode/playbooks/eval.md) | 盲测技能或提示词更改如何影响 agent 行为。 |
-| [babysit](./skills/poteto-mode/playbooks/babysit.md) | 推动 PR 或堆栈达到可合并状态：冲突、审查线程、CI。 |
-| [shipping](./skills/poteto-mode/playbooks/shipping.md) | 独立验证绿色堆栈，然后默认通过 github 或可用时通过 origin 自下而上落地连续已验证的运行。 |
-| [autonomous run](./skills/poteto-mode/playbooks/autonomous-run.md) | 不停顿地驱动长期任务完成。 |
-| [orchestrate](./skills/poteto-mode/playbooks/orchestrate.md) | 交给一个协调聊天室的常设项目：多天、许多堆叠 PR、子 agent 舰队。 |
-| [autopilot-full](./skills/poteto-mode/playbooks/autopilot-full.md) | 以每个 PR 一个负责人运行独立 PR 直到合并。一个 swarm 验证每个代码就绪的 head，补丁的每次后续更改都会得到新的检查。 |
-| [autopilot-stack](./skills/poteto-mode/playbooks/autopilot-stack.md) | 没有合并的 autopilot-full。构建并验证 PR 供操作员审查和落地，仅在其构建于其上的 PR 上堆叠 PR。 |
-| [session pickup](./skills/poteto-mode/playbooks/session-pickup.md) | 恢复或接管先前 agent 进行中的工作。 |
-| [pause safely](./skills/poteto-mode/playbooks/pause-safely.md) | 干净地暂停进行中的工作，以便以后恢复。 |
-| [multi-phase plan](./skills/poteto-mode/playbooks/multi-phase-plan.md) | 跨阶段或堆叠 PR 的工作。 |
-| [worktree cleanup](./skills/poteto-mode/playbooks/worktree-cleanup.md) | 通过修剪已合并或废弃的 worktree 和过期的 ios 模拟器来回收磁盘，有安全门控。 |
-| [opening a pr](./skills/poteto-mode/playbooks/opening-a-pr.md) | 从小的有序提交打开一个就绪的 PR，带有 conventional commits 标题和简报式正文。在每个其他 playbook 的末尾调用。 |
+| [调查（investigation）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/investigation.md) | 只读问题：X 如何工作、Y 为何这样构建、是否确定。 |
+| [缺陷修复（bug fix）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/bug-fix.md) | 复现缺陷、定位根因，以运行时证据证明修复。 |
+| [性能（perf）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/perf-issue.md) | 追踪已测得的性能问题，相对基线改进。 |
+| [持续指标优化（hillclimb）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/hillclimb.md) | 围绕目标持续、科学地改善一个指标，循环提出假设、比较前后测量，每项接受的改进单独提交。 |
+| [运行时取证（runtime forensics）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/runtime-forensics.md) | 通过插桩诊断泄漏、空闲 CPU 空转、异常等实时症状。 |
+| [跟踪取证（trace forensics）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/trace-forensics.md) | 分析捕获的 cpuprofile、trace、spindump、堆快照等性能资料。 |
+| [功能（feature）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/feature.md) | 从明确命名的数据结构出发，构建新行为或调整行为。 |
+| [重构（refactoring）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/refactoring.md) | 改变结构或组织形式，保持行为不变。 |
+| [原型（prototype）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/prototype.md) | 用可丢弃原型低成本确定设计或行为，或通过实际观察解决有待实验验证的分歧。 |
+| [视觉一致性（visual parity）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/visual-parity.md) | 让两种实现的 UI 达到像素级一致。 |
+| [编写技能（authoring a skill）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md) | 编写或编辑 SKILL.md。 |
+| [评测（eval）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/eval.md) | 盲测技能或提示词变更对代理行为的影响。 |
+| [跟进合并（babysit）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/babysit.md) | 处理冲突、审阅讨论、CI，使单个或一组依赖 PR 达到可合并状态。 |
+| [交付（shipping）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/shipping.md) | 独立验证检查通过的一组依赖 PR，再自底向上合并连续已验证的部分；默认通过 GitHub，可用时通过 Origin。 |
+| [自主执行（autonomous run）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/autonomous-run.md) | 持续推进长任务，直到完成。 |
+| [协调（orchestrate）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/orchestrate.md) | 把跨多天、含许多依赖 PR 和大量子代理的持续项目交给一个协调聊天。 |
+| [全自动（autopilot-full）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/autopilot-full.md) | 每个独立 PR 一个负责人，推进到合并。并行代理验证每个代码就绪的分支头，后续修改补丁时重新检查。 |
+| [自动构建依赖 PR（autopilot-stack）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/autopilot-stack.md) | 类似 autopilot-full，但不合并。构建并验证 PR，供操作者审阅和合并；只有存在代码依赖时才堆叠 PR。 |
+| [接续会话（session pickup）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/session-pickup.md) | 恢复或接管前一个代理尚未完成的工作。 |
+| [安全暂停（pause safely）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/pause-safely.md) | 干净暂停进行中的工作，方便之后恢复。 |
+| [多阶段计划（multi-phase plan）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md) | 跨阶段或多层依赖 PR 的工作。 |
+| [工作树清理（worktree cleanup）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/worktree-cleanup.md) | 在安全检查后，清理已合并或废弃工作树和过期 iOS 模拟器，回收磁盘。 |
+| [创建 PR（opening a pr）](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/opening-a-pr.md) | 把小而有序的提交整理为就绪 PR，使用 Conventional Commits 标题和简报式正文。其他流程结束时均调用。 |
 
 </details>
 
+调用后，它会：
 
+1. 匹配[操作流程](https://github.com/duo2530/plugins/tree/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks)，创建待办列表，将流程步骤逐字复制为开头的待办项。
+2. 执行步骤时分流到其他技能。
+3. 以使用者和维护者的视角回复，去除 AI 套话。
 
-调用时它会：
+完整规则和流程见 [`skills/poteto-mode/SKILL.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/SKILL.md)。
 
-1. 将你的任务匹配到一个 [playbook](./skills/poteto-mode/playbooks/)，并打开一个 todo 列表，其第一项是其步骤，逐字复制。
-2. 在步骤触发时路由到其他技能。
-3. 写出为消费者和维护者框架的非 slop 回复。
+要跨轮次保持开启，在 `/` 菜单选择 [`/poteto-mode`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/SKILL.md) 后，按 Option+Enter（Mac）或 Alt+Enter（Windows），而非 Enter。这会启用[自定义模式](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode)，可在 Cursor Agents 窗口和 CLI 使用。退出模式前，每轮都保留在上下文中。普通 Enter 只附加到单条消息。
 
-完整规则和 playbook 位于 [`skills/poteto-mode/SKILL.md`](./skills/poteto-mode/SKILL.md)。
-
-要让 [`/poteto-mode`](./skills/poteto-mode/SKILL.md) 跨轮次保持开启，从 `/` 菜单中选择它并按 option+enter（mac）或 alt+enter（windows）而不是 enter。这会使其成为 [自定义模式](https://cursor.com/docs/skills#using-a-skill-as-a-custom-mode)，cursor 会在 agents 窗口和 cli 中提供。它会留在上下文中每一轮，直到你退出该模式。普通 enter 仅将其附加到一条消息。
-
-[`/poteto-mode`](./skills/poteto-mode/SKILL.md) 与 cursor 的 `/loop` 命令配合得非常好。你可以让 cursor 工作很多小时而不牺牲严谨性。
+[`/poteto-mode`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/SKILL.md) 很适合配合 Cursor `/loop`，让任务持续数小时，仍保持严谨。
 
 ## 技能
 
-[`/poteto-mode`](./skills/poteto-mode/SKILL.md) 在步骤需要时为你运行其中大部分（`how`、`why`、`architect`、`arena`、`swarm`、`interrogate`、`unslop`、`no-comments`、`technical-writing`、`tdd` 以及各项原则）。下表供你直接使用某个技能时参考：
+[`/poteto-mode`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/SKILL.md) 会在需要时运行大多数技能，包括 `how`、`why`、`architect`、`arena`、`swarm`、`interrogate`、`unslop`、`no-comments`、`technical-writing`、`tdd` 和各原则。需要直接调用时，参考下表。
 
-```
-/how do we cancel runs? do we have an n+1 when we look up every run to cancel?
+```text
+/how 我们如何取消运行？查找每个待取消运行时，有 N+1 查询问题吗？
 ```
 
-```
-/interrogate review this pr.
+```text
+/interrogate 审阅这个 PR。
 ```
 
 <details>
-<summary>所有技能</summary>
+<summary>全部技能</summary>
 
 | 技能 | 使用时机 |
 |---|---|
-| [`/poteto-mode`](./skills/poteto-mode/SKILL.md) | 任何非平凡任务的默认入口点。 |
-| [`/poteto-help`](./skills/poteto-help/SKILL.md) | 你是 pstack 新手，或不确定哪个技能、playbook 或原则适合。找出你想做什么，回答那部分，并给你一个可输入的提示词。仅在你输入 `/poteto-help` 时运行。 |
-| [`/in-your-own-words`](./skills/in-your-own-words/SKILL.md) | 你希望 agent 在开始前复述你的目标和问题。仅在你输入 `/in-your-own-words` 时运行。 |
-| [`/sharpen`](./skills/sharpen/SKILL.md) | 你希望在发送前让提示词更深，而不是更大：顶级专业人士会做但你未要求的事、他们会使用的原材料、他们的方法和工具，以及一个外部检查以确保结果正确。交回重写的提示词并保留你的选择开放。不执行任务。仅在你输入 `/sharpen` 时运行。 |
-| [`/how`](./skills/how/SKILL.md) | 你想要一个子系统如何工作的走查。 |
-| [`/why`](./skills/why/SKILL.md) | 你想知道为什么某事物这样构建。在运行时发现可用的 MCP，并并行查询每个证据类别（源代码控制、问题跟踪器、长文档、实时聊天、基础设施可观测性、错误跟踪、分析仓库）。 |
-| [`/recall`](./skills/recall/SKILL.md) | 你正在开始或恢复工作，并希望从你自己的聊天历史和共享记录中重建关于某主题的近期上下文，以紧凑的当前状态简报交回。 |
-| [`/ketchup`](./skills/ketchup/SKILL.md) | 你希望了解此聊天自你上条消息以来发生了什么变化，用平实的语言和小型可视化呈现，每个等待你的项目都被列出且仅从回复中即可决定，即使这会使回复很长。 |
-| [`/ketchup-video`](./skills/ketchup-video/SKILL.md) | 你希望 `/ketchup` 的追赶内容作为幻灯片短字幕视频，等待你的调用作为其下方文本。 |
-| [`/blast-radius`](./skills/blast-radius/SKILL.md) | 你有一个看似很小的更改，想知道它还可能破坏什么，并通过运行代码而非断言来证明其安全的那一个事实。 |
-| [`/architect`](./skills/architect/SKILL.md) | 你即将编写跨越函数边界的代码，并希望先确定调用者的用法、类型和模块形状。 |
-| [`/arena`](./skills/arena/SKILL.md) | 你想要对同一件事进行 N 次并行尝试，然后抓取每个的最佳部分。 |
-| [`/swarm`](./skills/swarm/SKILL.md) | 你想要 N 个并行工作者跨越不同切片或竞赛，然后一份聚合报告。 |
-| [`/interrogate`](./skills/interrogate/SKILL.md) | 你有一个 diff，并希望不同模型尝试破坏它，只保留运行证明的发现。 |
-| [`/automate-me`](./skills/automate-me/SKILL.md) | 你想要自己的 `-mode` 技能，根据你实际的工作方式起草。 |
-| [`/make-bot-ui`](./skills/make-bot-ui/SKILL.md) | 你想要一个页面或仪表板，其按钮通过 webhook 唤醒 Grok Bot，包括发送者密钥交接和 Tailscale。 |
-| [`/setup-pstack`](./skills/setup-pstack/SKILL.md) | 你想选择 pstack 每个角色使用的模型。检测你的模型并写入配置规则。 |
-| [`/reflect`](./skills/reflect/SKILL.md) | 一个长期任务落地了，你想把配方捕获为技能编辑。 |
-| [`/correct`](./skills/correct/SKILL.md) | 你一直因同样的错误纠正 agent。从历史中挖掘错误类别，在有效的最高层级（架构，然后类型、lint 和 CI，然后测试，文档最后）修复每个，并维护一张将每条规则与其执行者配对的表。 |
-| [`/teach`](./skills/teach/SKILL.md) | 你想真正理解一个更改或子系统，而不仅仅是得到摘要。运行 how + why 并编织一个平实的解释，逐图构建。 |
-| [`/tdd`](./skills/tdd/SKILL.md) | 你正在修复一个 bug 且有便宜的本地测试路径。先写失败的测试，然后修复。 |
-| [`/benchmark-checklist`](./skills/benchmark-checklist/SKILL.md) | 你运行了基准测试或测量了加速或回归。在报告或行动之前审查数字（限制器、调优、错误、重复运行、端到端相关性）。 |
-| [`/no-comments`](./skills/no-comments/SKILL.md) | 在审查前剥离注释；生成 Comment Sicko，修复被接受的发现，为声称的约束提供编码。 |
-| [`/typescript-best-practices`](./skills/typescript-best-practices/SKILL.md) | 你正在阅读或编辑 typescript。将类型系统纪律原则建立在语法中。 |
-| [`/figure-it-out`](./skills/figure-it-out/SKILL.md) | 没有捆绑的 playbook 适合。为任务设计一个严谨、可审计的 playbook。 |
-| [`/show-me-your-work`](./skills/show-me-your-work/SKILL.md) | 你想要可审查的决策轨迹。将决策记录到可提交的 tsv。 |
-| [`/create-verification-skill`](./skills/create-verification-skill/SKILL.md) | 你的项目没有脚本化的方式来证明应用行为。生成一个项目本地的 verify 技能，带有功能映射，适用于任何语言或平台。 |
-| [`/maintain-verification-skill`](./skills/maintain-verification-skill/SKILL.md) | 你的 verify 技能的功能映射已与应用漂移。源波 + 一次实时通过，最多一个经证明修正的 PR。 |
-| [`/create-formal-verification-skill`](./skills/create-formal-verification-skill/SKILL.md) | 测试无法触及破坏竞态、重试、状态机、解析器或不安全代码的情况。用合适的工具验证一个属性，并生成一个项目本地技能以在每次更改时重新检查。 |
-| [`/maintain-formal-verification-skill`](./skills/maintain-formal-verification-skill/SKILL.md) | 你的形式化验证覆盖的代码自上次检查以来已更改。更新模型、harness 或属性以匹配代码，重新运行，并说明每个失败是验证漂移还是代码中的 bug。 |
-| [`/statechart`](./skills/statechart/SKILL.md) | 拥有行为的人需要看到它，而不是读规范。检查 TLA+ 模型，将用户看到的内容绘制为 mermaid 状态图，标记每个违反规则的状态，并给出到达每个状态的最短路径。 |
-| [`/unslop`](./skills/unslop/SKILL.md) | 你正在清理写作。移除 AI 痕迹。 |
-| [`/bro`](./skills/bro/SKILL.md) | 你希望将最后一条消息用平实的人类语言重述，不用术语。 |
-| [`/technical-writing`](./skills/technical-writing/SKILL.md) | 分层文档标准（Diátaxis + Google 开发者风格 + STE + 全球英语），用于文档、RFC、readme、PR 描述、提交消息。 |
+| [`/poteto-mode`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/SKILL.md) | 任何非简单任务的默认入口。 |
+| [`/poteto-help`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-help/SKILL.md) | 刚开始使用，或不知道选哪种技能、流程、原则。了解目标后回答相应问题，并给出可输入的提示词。仅在明确输入 `/poteto-help` 时运行。 |
+| [`/in-your-own-words`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/in-your-own-words/SKILL.md) | 希望代理动手前复述目标和问题。仅在明确输入该命令时运行。 |
+| [`/sharpen`](https://github.com/duo2530/plugins/wiki/Sharpen) | 发送前深化提示词，补充专业人士会考虑的原始材料、方法、工具和外部验证。返回改写提示词，保留属于你的选择，不执行任务。仅明确输入 `/sharpen` 时运行。 |
+| [`/how`](https://github.com/duo2530/plugins/wiki/how%E2%80%90SKILL.md) | 逐步了解子系统如何运行。 |
+| [`/why`](https://github.com/duo2530/plugins/wiki/Why) | 了解为何这样构建。运行时发现 MCP，并行查版本控制、工单、长篇文档、即时聊天、基础设施可观测性、错误跟踪、分析仓库。 |
+| [`/recall`](https://github.com/duo2530/plugins/wiki/Recall) | 开始或恢复任务前，从个人聊天和共享记录重建某主题近期上下文，返回当前状态简报。 |
+| [`/ketchup`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/ketchup/SKILL.md) | 用平实语言和小图回顾本聊天自上次发言后的变化。列出所有等待你决定的事项，使你只读回复就能决策，必要时可以较长。 |
+| [`/ketchup-video`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/ketchup-video/SKILL.md) | 将 `/ketchup` 进展回顾做成带字幕的短幻灯片视频，并在下方文字列出待决策事项。 |
+| [`/blast-radius`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/blast-radius/SKILL.md) | 检查看似小的改动会影响什么，并实际运行代码，证明它安全所依赖的关键事实。 |
+| [`/architect`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/architect/SKILL.md) | 编写跨函数边界代码前，先确定调用方用法、类型与模块结构。 |
+| [`/arena`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/arena/SKILL.md) | 对同一任务进行 N 次并行尝试，再吸收各自优点。 |
+| [`/swarm`](https://github.com/duo2530/plugins/wiki/Swarm) | 用 N 个代理并行处理不同片段或竞赛，再合成一份报告。 |
+| [`/interrogate`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/interrogate/SKILL.md) | 让不同模型设法找出差异中的缺陷，只保留经实际运行证明的发现。 |
+| [`/automate-me`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/automate-me/SKILL.md) | 根据真实工作方式起草个人 `-mode` 技能。 |
+| [`/make-bot-ui`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/make-bot-ui/SKILL.md) | 构建按钮通过 webhook 唤醒 Grok Bot 的页面或仪表板，包括发送密钥交接和 Tailscale。 |
+| [`/setup-pstack`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/setup-pstack/SKILL.md) | 选择各角色模型，自动检测可用模型并写配置规则。 |
+| [`/reflect`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/reflect/SKILL.md) | 长任务完成后，将有效做法沉淀为技能修改。 |
+| [`/correct`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/correct/SKILL.md) | 代理反复犯同类错误。从历史提取错误类别，按架构、类型、lint 与 CI、测试、文档的优先级，在最高有效层修正，并维护规则与强制机制对应表。 |
+| [`/teach`](https://github.com/duo2530/plugins/wiki/Teach) | 真正理解改动或子系统，调用 how 与 why，用一系列逐步增加内容的图讲解。 |
+| [`/tdd`](https://github.com/duo2530/plugins/wiki/TDD) | 缺陷有低成本本地测试路径，先写失败测试，再修复。 |
+| [`/benchmark-checklist`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/benchmark-checklist/SKILL.md) | 做过基准或测得加速、回退后，在报告和行动前检查瓶颈、调优、错误、重复运行和端到端意义。 |
+| [`/no-comments`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/no-comments/SKILL.md) | 审阅前去除注释，调用 Comment Sicko、修复接受的发现，并建议如何把声称的约束变成可检查的机制。 |
+| [`/typescript-best-practices`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/typescript-best-practices/SKILL.md) | 阅读或编辑 TypeScript，把类型系统纪律落实到具体语法。 |
+| [`/figure-it-out`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/figure-it-out/SKILL.md) | 现成流程都不适用时，为任务设计严谨、可审计的流程。 |
+| [`/show-me-your-work`](https://github.com/duo2530/plugins/wiki/Show-me-your-work) | 保留可审阅的决策记录，写入可提交的 TSV。 |
+| [`/create-verification-skill`](https://github.com/duo2530/plugins/wiki/Create-verification-skill) | 项目没有脚本化行为验证方式时，生成含功能映射的项目内验证技能，适用任意语言或平台。 |
+| [`/maintain-verification-skill`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/maintain-verification-skill/SKILL.md) | 功能映射已与应用偏离时，先一轮源码检查，再一次实际运行，最多产出一个包含经验证修正的 PR。 |
+| [`/create-formal-verification-skill`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/create-formal-verification-skill/SKILL.md) | 测试覆盖不到会破坏竞态、重试、状态机、解析器或不安全代码的情况时，用合适工具验证一个性质，并生成项目内技能，在后续改动中重新检查。 |
+| [`/maintain-formal-verification-skill`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/maintain-formal-verification-skill/SKILL.md) | 已覆盖代码发生变化时，更新模型、测试环境或性质，重新运行，并区分失败来自验证过时还是代码缺陷。 |
+| [`/statechart`](https://github.com/duo2530/plugins/wiki/Statechart) | 需要让行为负责人直接看懂时，检查 TLA+ 模型，绘制用户视角 Mermaid 状态图，标记违反规则的状态及其最短路径。 |
+| [`/unslop`](https://github.com/duo2530/plugins/wiki/Unslop) | 清理文字中的 AI 写作痕迹。 |
+| [`/bro`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/bro/SKILL.md) | 用不含术语的日常语言重述上一条消息。 |
+| [`/technical-writing`](https://github.com/duo2530/plugins/wiki/Technical-writing) | 为文档、RFC、README、PR 描述和提交信息应用 Diátaxis、Google 开发者风格、STE、Global English 分层标准。 |
 
 </details>
-
-
 
 ### 示例
 
-大多数时候我在任务开始时输入 [`/poteto-mode`](./skills/poteto-mode/SKILL.md)，让它路由到一个 playbook。其他技能在步骤需要时触发。有几个我会直接使用。
-
+通常我在任务开头输入 [`/poteto-mode`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/SKILL.md)，让它选择流程、按需调用其他技能。部分技能也会直接使用。
 
 <details>
-<summary>所有示例</summary>
+<summary>全部示例</summary>
 
-```
-bug fix:           /poteto-mode this pr has a subtle bug where the scroll drifts every 750ms even
-                   when idle. repro first, then fix and verify.
-perf:              /poteto-mode a big list takes a second or two to load even though we virtualize.
-                   run a cpu trace and tell me why.
-feature:           /poteto-mode build a small feature behind a feature flag. verify it really works.
-prototype:         /poteto-mode build two prototypes of the markdown renderer so we can compare.
-                   spawn an agent for each.
-multi-phase:       /poteto-mode open source these skills as a plugin. nothing internal leaks, work
-                   in a temp dir, show me the dependency graph first.
-overnight run:     /poteto-mode i'm going to bed. land the stack even if ci flakes. i want
-                   everything merged by morning.
-babysit:           /poteto-mode check on pr 123. anything outstanding?
-visual parity:     /poteto-mode the row spacing is too tall when this flag is on. the second image
-                   is correct. repro and fix until it matches.
-figure it out:     /poteto-mode i'm stepping away. migrate every caller from the synchronous store
-                   to the new async one, keeping behavior identical. i want to trust it was done
-                   right when i'm back.
-how:               /how do we cancel runs? do we have an n+1 when we look up every run to cancel?
-why:               /why is this feature flag not on yet?
-architect:         design this instrumentation to be high signal with no false positives. /architect
-                   this first.
-arena:             /arena take my prompt to the arena verbatim. i want to compare their proposals
-                   with yours.
-swarm:             /swarm check every package under packages/ against its check.sh. one worker per
-                   package. one report.
-interrogate:       /interrogate review this pr.
-tdd:               /tdd implement
-unslop:            can we unslop and tighten the new changes?
-reflect:           /reflect that took too long. capture what we learned so the next run doesn't
-                   repeat it.
-correct:           /correct
-show-me-your-work: /show-me-your-work keep a decision trail i can review when i'm back.
-automate-me:       /automate-me
-help:              /poteto-help which skill should i use to review this branch?
+```text
+缺陷修复：/poteto-mode 这个 PR 的滚动位置每 750ms 漂移一次，即使空闲也会发生。先复现，再修复和验证。
+性能：/poteto-mode 大列表即使做了虚拟化，加载仍需一两秒。录制 CPU 跟踪并告诉我原因。
+功能：/poteto-mode 在功能开关后实现一个小功能，验证它实际可用。
+原型：/poteto-mode 做两个 Markdown 渲染器原型用于比较，每个分配一个代理。
+多阶段：/poteto-mode 将这些技能开源成插件，不泄露内部信息，在临时目录工作，先给依赖图。
+通宵执行：/poteto-mode 我要睡了，即使 CI 偶发失败也把这组 PR 合并完，早晨全部合并。
+合并跟进：/poteto-mode 检查 PR 123，还有什么未解决？
+视觉一致：/poteto-mode 开关启用时行距太高，第二张图是正确结果。复现并修复到一致。
+自行解决：/poteto-mode 我要离开。把同步存储的所有调用方迁到新异步存储，行为完全一致，回来时我要能确信做对了。
+运行机制：/how 如何取消运行？逐个查找待取消运行时有 N+1 问题吗？
+设计原因：/why 为什么这个功能开关还没打开？
+架构：设计高信噪比且无误报的插桩，先 /architect。
+方案竞赛：/arena 原样把我的提示词交给各代理，我想比较它们与你的方案。
+并行执行：/swarm 按各自 check.sh 检查 packages/ 下每个包，每包一个代理，一份报告。
+交叉审阅：/interrogate 审阅这个 PR。
+测试驱动：/tdd 实现。
+去除套话：能用 unslop 精简新增内容吗？
+复盘：/reflect 这次太久了，记录经验，下次别重复。
+纠正：/correct
+决策记录：/show-me-your-work 留下我回来可以审阅的决策记录。
+个性化：/automate-me
+帮助：/poteto-help 审阅这个分支该用哪个技能？
 ```
 
 </details>
 
-## `poteto-agent` 和 Comment Sicko 子 agent
+## `poteto-agent` 和 Comment Sicko 子代理
 
-[`/poteto-mode`](./skills/poteto-mode/SKILL.md) 在接收它的聊天中运行。该聊天拥有 playbook、todo 列表和每个子 agent 生成。
+[`/poteto-mode`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/SKILL.md) 在接收它的聊天内运行。该聊天负责流程、待办和所有子代理启动。
 
-pstack 还提供 [`subagent_type: "poteto-agent"`](./agents/poteto-agent.md) 作为运行期间生成的委派者的包装器。它在做任何工作之前完整读取 `poteto-mode`，包括其内联原则索引。替换为 `generalPurpose` 会跳过该读取并漂移。不要生成 `poteto-agent` 来运行 playbook 本身。
+pstack 提供 [`subagent_type: "poteto-agent"`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/agents/poteto-agent.md)，作为执行期间委派代理的包装。它动手前会完整读取 `poteto-mode`，包括内联原则索引。用 `generalPurpose` 替代会跳过读取并偏离要求。不要另启 `poteto-agent` 执行整个流程本身。
 
-[`/poteto-mode`](./skills/poteto-mode/SKILL.md) 和 [`subagent_type: "poteto-agent"`](./agents/poteto-agent.md) 通过同一包装器路由。
+[`/poteto-mode`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/SKILL.md) 与 [`subagent_type: "poteto-agent"`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/agents/poteto-agent.md) 使用同一个包装。
 
-pstack 还提供 [Comment Sicko](./agents/comment-sicko.md)，一个只读评论审查器，可作为 `subagent_type: "comment-sicko"` 使用。通常通过 [`/no-comments`](./skills/no-comments/SKILL.md) 调用，而不是直接调用。
+另有 [Comment Sicko](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/agents/comment-sicko.md)，只读审阅代码注释，通过 `subagent_type: "comment-sicko"` 使用。通常经 [`/no-comments`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/no-comments/SKILL.md) 调用，而非直接调用。
 
 ## 原则
 
-二十四个短技能，每个一个原则。`poteto-mode` 内联索引它们，并在任务开始时读取该索引。独立文件的存在是为了让其他技能可以按名称引用原则，以及让索引可以指向每个的完整规则。
+二十四个短技能，每个表达一条原则。`poteto-mode` 在正文中索引，并在任务开始时读取。独立文件供其他技能按名称引用，也让索引能链接完整规则。
 
 <details>
-<summary>所有二十四个原则</summary>
+<summary>二十四条原则</summary>
 
 | 原则 | 分组 | 规则 |
 |---|---|---|
-| [laziness-protocol](./skills/principle-laziness-protocol/SKILL.md) | 核心 | 偏向删除和解决问题的最小更改。 |
-| [foundational-thinking](./skills/principle-foundational-thinking/SKILL.md) | 核心 | 在编写逻辑之前应用：选择核心类型和数据结构、安排脚手架与功能工作的顺序、询问并发参与者共享什么。把数据结构弄对，这样下游代码就变得显而易见。 |
-| [redesign-from-first-principles](./skills/principle-redesign-from-first-principles/SKILL.md) | 核心 | 像需求从第一天就是基础假设一样重新设计，而不是将其螺栓固定上去。 |
-| [attack-the-premise](./skills/principle-attack-the-premise/SKILL.md) | 核心 | 当两个或更多共享同一前提的修复在同一门控上失败时应用。写下前提并直接测试它，然后再写另一个假设它的修复。 |
-| [subtract-before-you-add](./skills/principle-subtract-before-you-add/SKILL.md) | 核心 | 先移除死重、冗余验证器和存根引用，然后在更简单的基础上构建。 |
-| [minimize-reader-load](./skills/principle-minimize-reader-load/SKILL.md) | 核心 | 计算问题与答案之间的层数，以及读者头脑中的隐藏状态；折叠单调用者包装器并缩小可变作用域。 |
-| [outcome-oriented-execution](./skills/principle-outcome-oriented-execution/SKILL.md) | 核心 | 在具有明确阶段边界的计划重写和迁移期间应用。收敛到目标架构；不要用一次性兼容代码保留平滑的中间状态。 |
-| [experience-first](./skills/principle-experience-first/SKILL.md) | 核心 | 选择用户愉悦而非实现便利；发布更少抛光的功能而非更多粗糙的功能。 |
-| [exhaust-the-design-space](./skills/principle-exhaust-the-design-space/SKILL.md) | 核心 | 在提交之前构建 2-3 个竞争原型并并排比较。 |
-| [build-the-lever](./skills/principle-build-the-lever/SKILL.md) | 核心 | 适用于任何非平凡工作，而不仅仅是批量工作：编辑、迁移、分析、检查。构建完成或证明它的工具（codemod、脚本、生成器，或你的子 agent 遵循的技能）而不是手工工作。工具是审查者可以重新运行的产物。 |
-| [model-the-domain](./skills/principle-model-the-domain/SKILL.md) | 架构 | 在结构中编码领域，而不是分散的条件语句。 |
-| [boundary-discipline](./skills/principle-boundary-discipline/SKILL.md) | 架构 | 将守卫集中在系统边界（CLI、配置、网络、外部 API）；信任内部类型并将业务逻辑保持在纯函数中。 |
-| [type-system-discipline](./skills/principle-type-system-discipline/SKILL.md) | 架构 | 使非法状态不可表示，品牌化语义原语，在边界解析外部数据，穷尽变体，从权威模式派生。 |
-| [make-operations-idempotent](./skills/principle-make-operations-idempotent/SKILL.md) | 架构 | 无论部分先前运行如何，收敛到相同的最终状态。 |
-| [migrate-callers-then-delete-legacy-apis](./skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) | 架构 | 在同一波中迁移调用者并删除旧 API，而不是保留兼容层。 |
-| [separate-before-serializing-shared-state](./skills/principle-separate-before-serializing-shared-state/SKILL.md) | 架构 | 首先消除共享；仅当一个共享写入者是真正的不变量时，才在结构上序列化。 |
-| [prove-it-works](./skills/principle-prove-it-works/SKILL.md) | 验证 | 在完成任务后、宣布完成前应用。针对真实产物验证（运行功能、读取实际值、检查 diff），而不是代理、自我报告或“它编译了”。 |
-| [fix-root-causes](./skills/principle-fix-root-causes/SKILL.md) | 验证 | 将每个症状追溯回系统第一次出错的地方并在那里修复。只有当守卫处理的状态是合法的时候，守卫才是修复。 |
-| [sequence-verifiable-units](./skills/principle-sequence-verifiable-units/SKILL.md) | 验证 | 适用于多步骤工作（扫描、迁移、类似编辑的运行）以及你如何堆叠提交和 PR。将工作分解为小的单元，每个单元以可验证状态结束，在下一个之前检查每个，并安排交付顺序使序列向审查者证明自己。 |
-| [test-behavior-not-implementation](./skills/principle-test-behavior-not-implementation/SKILL.md) | 验证 | 在你编写、更改或保留测试时应用。断言代码用户可观察到的内容，这样当该行为破坏时测试失败，而当仅内部更改时测试继续通过。 |
-| [explain-the-number](./skills/principle-explain-the-number/SKILL.md) | 验证 | 在你信任、报告或行动于你测量的数字之前应用：加速、回归、吞吐量、延迟或评估结果。找出什么限制了它，并排除它测量了你认为的工作以外的东西。 |
-| [guard-the-context-window](./skills/principle-guard-the-context-window/SKILL.md) | 委派 | 将批量路由到子 agent；将摘要保留在主线程中，而不是原始载荷。 |
-| [never-block-on-the-human](./skills/principle-never-block-on-the-human/SKILL.md) | 委派 | 继续，呈现结果，让人类事后纠正；仅对不可逆操作保留确认。 |
-| [encode-lessons-in-structure](./skills/principle-encode-lessons-in-structure/SKILL.md) | 元 | 将规则编码为 lint、元数据标志、运行时检查或脚本，而不是更多文本。 |
+| [laziness-protocol](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-laziness-protocol/SKILL.md) | 核心 | 优先删除，用解决问题所需的最小改动。 |
+| [foundational-thinking](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-foundational-thinking/SKILL.md) | 核心 | 写逻辑前，选核心类型和数据结构，安排基础结构与功能实现顺序，确定并发参与者共享什么。正确数据结构能让后续代码自然清楚。 |
+| [redesign-from-first-principles](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-redesign-from-first-principles/SKILL.md) | 核心 | 假设需求从第一天就是设计前提，重新设计，而非事后拼接。 |
+| [attack-the-premise](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-attack-the-premise/SKILL.md) | 核心 | 两个以上共享同一前提的修复都在同一检查失败时，先写出前提并直接验证，再尝试依赖它的新修复。 |
+| [subtract-before-you-add](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-subtract-before-you-add/SKILL.md) | 核心 | 先去掉无用代码、冗余验证器和占位引用，再在简化基础上构建。 |
+| [minimize-reader-load](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-minimize-reader-load/SKILL.md) | 核心 | 减少问题与答案之间的间接层次，以及读者必须记住的隐藏状态；合并只有一个调用方的包装，缩小可变状态范围。 |
+| [outcome-oriented-execution](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-outcome-oriented-execution/SKILL.md) | 核心 | 用于阶段明确的重写和迁移，直接趋近目标架构，不用一次性兼容代码维持平滑过渡。 |
+| [experience-first](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-experience-first/SKILL.md) | 核心 | 优先用户体验而非实现便利，宁可少交付但打磨好，也不堆粗糙功能。 |
+| [exhaust-the-design-space](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-exhaust-the-design-space/SKILL.md) | 核心 | 定案前构建 2–3 个竞争原型，并排比较。 |
+| [build-the-lever](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-build-the-lever/SKILL.md) | 核心 | 适用于编辑、迁移、分析、检查等所有非简单任务。先构建执行或证明工作的工具，例如 codemod、脚本、生成器、子代理遵循的技能，而非手工完成；工具须可供审阅者重跑。 |
+| [model-the-domain](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-model-the-domain/SKILL.md) | 架构 | 用结构表达领域，不用散落的条件判断。 |
+| [boundary-discipline](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-boundary-discipline/SKILL.md) | 架构 | 将保护检查集中在 CLI、配置、网络、外部 API 等系统边界，内部信任类型，业务逻辑保持纯函数。 |
+| [type-system-discipline](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-type-system-discipline/SKILL.md) | 架构 | 使非法状态无法表达；用品牌类型区分有语义的基础值；边界解析外部数据；穷尽分支；从权威模式派生。 |
+| [make-operations-idempotent](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-make-operations-idempotent/SKILL.md) | 架构 | 无论此前运行到一半留下什么状态，都收敛到同一结果。 |
+| [migrate-callers-then-delete-legacy-apis](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) | 架构 | 同一轮迁移调用方并删除旧 API，不保留兼容层。 |
+| [separate-before-serializing-shared-state](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md) | 架构 | 先消除共享。只有单一共享写入者是实际不变量时，才从结构上串行化。 |
+| [prove-it-works](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-prove-it-works/SKILL.md) | 验证 | 完成后、宣布完成前，运行真实功能、读取实际值、检查差异，不用替代指标、自述或“编译通过”充当证明。 |
+| [fix-root-causes](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-fix-root-causes/SKILL.md) | 验证 | 将症状追溯到系统最早出错处并在那里修复。只有被处理状态本身合法，保护检查才算修复。 |
+| [sequence-verifiable-units](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-sequence-verifiable-units/SKILL.md) | 验证 | 批量修改、迁移、同类任务以及提交和 PR 组织，都拆成各自可验证的小单元，验证一个再做下一个，按可让审阅者逐步确认的顺序交付。 |
+| [test-behavior-not-implementation](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-test-behavior-not-implementation/SKILL.md) | 验证 | 新增、修改、保留测试时，只断言用户可观察行为，让行为损坏时失败、内部重构时仍通过。 |
+| [explain-the-number](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-explain-the-number/SKILL.md) | 验证 | 信任、报告或据测量数字行动前，明确加速、回退、吞吐量、延迟、评测结果受什么限制，排除测到了别的事情。 |
+| [guard-the-context-window](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-guard-the-context-window/SKILL.md) | 委派 | 批量内容交子代理，主线程保留摘要，不堆原始材料。 |
+| [never-block-on-the-human](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-never-block-on-the-human/SKILL.md) | 委派 | 先推进、展示结果，让人事后纠正；仅不可逆操作要求确认。 |
+| [encode-lessons-in-structure](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/principle-encode-lessons-in-structure/SKILL.md) | 元原则 | 把规则变成 lint、元数据标志、运行时检查或脚本，而非继续增加说明文字。 |
 
 </details>
 
-## 此处未发布的内容
+## 未包含的内容
 
-`poteto-mode` 引用但不捆绑的一些内容：
+`poteto-mode` 引用但不随本插件提供的内容：
 
-- `/deslop` 和 `deslop` 技能在 `cursor-team-kit` 插件中发布。
-- `control-cli`（用于 CLI 和 TUI）和 `control-ui`（用于浏览器、Electron、web）也在 `cursor-team-kit` 中发布。
-- `/create-skill` 是 cursor 内置的。cursor 还发布了一个内置的 `/autopilot` 来监视 PR。在 `poteto-mode` 内部，PR 状态请求转到 [babysit playbook](./skills/poteto-mode/playbooks/babysit.md)。
+- `/deslop` 和 `deslop` 技能由 `cursor-team-kit` 提供。
+- `control-cli`（CLI、TUI）和 `control-ui`（浏览器、Electron、Web）同样由 `cursor-team-kit` 提供。
+- `/create-skill` 是 Cursor 内置功能。Cursor 还有监视 PR 的内置 `/autopilot`；在 `poteto-mode` 内，PR 状态请求改走 [babysit 流程](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/babysit.md)。
 
-如果你想要完整集合，请与 pstack 一起安装 `cursor-team-kit`。
+需要全套功能时，搭配安装 `cursor-team-kit`。
 
-## 为什么没有规划技能？
+## 为什么没有规划技能
 
-cursor 已经有一个很棒的 plan 模式，与 pstack 配合得很好。但就个人而言，我不相信规划。最好的规范是代码。如果你确实想制定计划，[`/poteto-mode`](./skills/poteto-mode/SKILL.md) 涵盖了它，但这不是默认。
+Cursor 已有优秀的 Plan 模式，适合搭配 pstack。但我个人不相信规划，最好的规约是代码。如果你想制定计划，[`/poteto-mode`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/SKILL.md) 也覆盖，只是并非默认。
 
-## 让它成为你的
+## 按自己的方式使用
 
-`poteto-mode` 是我的风格。你可能不想要完全一样。
+`poteto-mode` 体现我的风格，你未必希望完全照搬。
 
-输入 [`/automate-me`](./skills/automate-me/SKILL.md)。它挖掘你最近的记录，根据你实际的工作方式起草一个 `<your-name>-mode` 技能，并在底层通过 pstack 路由。你保留 pstack 作为基础，并在 `poteto-mode` 旁边得到自己的路由技能。
+输入 [`/automate-me`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/automate-me/SKILL.md)，它会分析近期会话，按真实工作方式起草 `<your-name>-mode`，底层仍使用 pstack。保留 pstack 基础，同时在 `poteto-mode` 旁增加个人路由技能。
 
-模型也是可配置的。输入 [`/setup-pstack`](./skills/setup-pstack/SKILL.md)。它检测你有权访问的模型，并写入一个小的始终应用的规则，将每个角色（代码、判断、审查面板）映射到一个模型。每个技能都会读取它，并在规则缺失时回退到合理的默认值，所以你只覆盖你想要的部分。
+模型也可配置。输入 [`/setup-pstack`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/setup-pstack/SKILL.md)，检测你有权限使用的模型，写入一条始终应用的小规则，将代码、判断、评审组合等角色映射到模型。各技能读取该规则，缺失时使用合理默认值，因此只需覆盖想改的部分。
 
-当默认值更改时，在更改之前写入的规则仍然固定旧默认值。删除那些角色行，或删除文件，然后再次运行 `/setup-pstack`。重新运行会保留任何模型与默认值不同的角色。
+默认值改变时，旧规则仍固定旧值。删除相关角色行或整个文件，再运行 `/setup-pstack`。重新运行会保留模型不同于当前默认值的角色。
 
 ## 自动化
 
-pstack 还提供一个休眠的 [benny 自动化包](./automations/benny/)。benny 分流 slack 问题报告，然后用真实 UI 证据复现和修复已确认的 bug。它的文件未注册为斜杠技能。
+pstack 提供默认未启用的 [benny 自动化包](https://github.com/duo2530/plugins/tree/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/automations/benny)。Benny 分流 Slack 问题报告，再用真实 UI 证据复现和修复确认的缺陷。其文件未注册为斜杠技能。
 
-要设置它，将 cursor 指向 [`FOR_AGENTS.md`](./automations/benny/FOR_AGENTS.md)。设置将包复制到目标仓库的 `.cursor/automations/benny/`，在那里启用 pstack 以共享技能，并将用户配置保持在复制的包之外。benny 在 cursor 自动化上运行，所以仅限 cursor。
+配置时，让 Cursor 阅读 [`FOR_AGENTS.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/automations/benny/FOR_AGENTS.md)。设置会把包复制到目标仓库 `.cursor/automations/benny/`，在那里启用 pstack 共享技能，并将用户配置保留在包外。Benny 运行于 Cursor Automations，因此仅支持 Cursor。
 
 ## 许可证
 
 MIT
+
+<!-- navigation -->
+
+---
+
+[返回中文文档目录](https://github.com/duo2530/plugins/wiki/Home)
