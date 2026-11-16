@@ -1,7 +1,7 @@
 # Benny：分流问题报告
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/automations/benny/skills/triage-issue-reports/SKILL.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/automations/benny/skills/triage-issue-reports/SKILL.md) · 源码版本 `6b0300214a09`
+> 简体中文译文 · [原文 `pstack/automations/benny/skills/triage-issue-reports/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/automations/benny/skills/triage-issue-reports/SKILL.md) · 源码版本 `bf0c7cd80abd`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -39,7 +39,7 @@ disable-model-invocation: true
 
 ## 3. 先查原因再路由
 
-选归属前做有界源码与历史调查。用 **how** 跟踪动作到结果，回归或防御代码用 **why**。判断可能路径、症状属于该路径还是底层依赖、近期回归、已有合并提交或开放 PR 是否解决同一症状，区分事实与假设。
+选归属前做有界源码与历史调查。跟踪报告中的动作到实际结果的路径，回归或防御代码用 pstack 的 **why**。判断可能路径、症状属于该路径还是底层依赖、近期回归、已有合并提交或开放 PR 是否解决同一症状，区分事实与假设。
 
 无须彻底查明根因，但足以避免把表层症状交错负责人。读不到仓库就不猜代码负责人，保守分类并说明无法追踪原因。
 

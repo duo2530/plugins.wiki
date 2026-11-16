@@ -1,7 +1,7 @@
 # 设置 Benny
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/automations/benny/skills/setup-benny/SKILL.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/automations/benny/skills/setup-benny/SKILL.md) · 源码版本 `6b0300214a09`
+> 简体中文译文 · [原文 `pstack/automations/benny/skills/setup-benny/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/automations/benny/skills/setup-benny/SKILL.md) · 源码版本 `bf0c7cd80abd`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -35,7 +35,7 @@ Benny 是 pstack 中默认未启用的自动化包。插件清单只暴露常规
 
 保留无关顶层项、其他插件；已有 plugins.pstack 只改 enabled。JSONC 保留注释与合法语法，编辑后校验。
 
-重载项目或开根于目标的新代理，确认项目范围能解析 `how`、`why`、`tdd`、`unslop`、`principle-separate-before-serializing-shared-state`、`principle-minimize-reader-load`、`principle-guard-the-context-window`、`principle-sequence-verifiable-units`、`principle-fix-root-causes`、`principle-prove-it-works`。当前会话已加载或用户级插件不算，必须证明新代理从项目设置收到 pstack。项目插件不可用或依赖缺失就停并说明。
+重载项目或开根于目标的新代理，确认项目范围能解析 `why`、`tdd`、`unslop`、`principle-separate-before-serializing-shared-state`、`principle-minimize-reader-load`、`principle-guard-the-context-window`、`principle-sequence-verifiable-units`、`principle-fix-root-causes`、`principle-prove-it-works`。当前会话已加载或用户级插件不算，必须证明新代理从项目设置收到 pstack。项目插件不可用或依赖缺失就停并说明。
 
 Benny 文件直接读取，不加入清单，不期待出现在斜杠列表。告诉用户启用前须提交设置、包及引用的无秘密配置，未要求不代提交。通过后，真实提示词只引用已提交稳定仓库相对路径，不嵌缓存路径、不复制正文。
 

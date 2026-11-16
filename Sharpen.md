@@ -1,7 +1,7 @@
 # Sharpen：深化提示词
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/sharpen/SKILL.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/sharpen/SKILL.md) · 源码版本 `6b0300214a09` · [Issue #6](https://github.com/duo2530/plugins/issues/6)
+> 简体中文译文 · [原文 `pstack/skills/sharpen/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/sharpen/SKILL.md) · 源码版本 `bf0c7cd80abd` · [Issue #6](https://github.com/duo2530/plugins/issues/6)
 > 文中的操作指令、模型名称和工具要求均译自该版本原文。Wiki 用于阅读；安装或执行技能请使用仓库源文件。
 <!-- /provenance -->
 
@@ -21,7 +21,7 @@ disable-model-invocation: true
 
 然后改写我的提示词，准确要求这些内容。
 
-把属于我的选择留给我，不要替我决定。
+让改写后的提示词要求代理：凡是能通过实验确定的选择，都先做原型，再根据观察结果推荐选项。实验无法确定的产品或偏好选择，留给我决定。
 
 <!-- navigation -->
 

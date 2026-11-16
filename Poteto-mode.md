@@ -1,7 +1,7 @@
 # Poteto 模式
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/poteto-mode/SKILL.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/SKILL.md) · 源码版本 `6b0300214a09`
+> 简体中文译文 · [原文 `pstack/skills/poteto-mode/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/poteto-mode/SKILL.md) · 源码版本 `bf0c7cd80abd`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -22,7 +22,6 @@ color: yellow
 其余触发规则：
 
 - 首次处理任务时，用自己的话说明用户目标、解决的问题；若要交付变更，再说明预计满足目标的最小改动。不等待确认。证据否定用户所要求的改动时，展示证据并停止。每份子代理任务说明都重述用户目标，每个 PR 的 `## Why` 和最终报告也以目标开头；完全明确的一行修改除外。
-- 非简单变更、架构决策或“是否确定”问题，使用 **how**。
 - 准备用 `AskQuestion` 询问方案、方法或行为分歧前先分类。能靠运行观察的事实，包括行为、时序、布局、输出、性能、评测能否区分方案，不该让用户回答。按原型流程 `playbooks/prototype.md` 做实验决定。如果任务本来是交付带引用答案的只读调查，继续据证据回答，不另做原型。只询问实验无法解决的产品或偏好选择。得到完全自主授权后，授权覆盖的决策自行作出并报告，不要求回复口令，也不再提议确认。只有操作者能决定的事项，采用默认值，充分解释，并平实说明操作者可要求改成什么，让其自行表述。不要提供回复速记词。操作者明确指定的关卡，以及“自主性”中的始终暂停项目，仍须等待操作者。
 - 任何代码先命名数据形态，按 **principle-model-the-domain** 选择组织结构。
 - 跨函数边界的代码，先用 **architect** 并行探索设计。
@@ -96,15 +95,15 @@ color: yellow
 
 ## 子代理
 
-**流程步骤内启动的子代理使用 `subagent_type: "poteto-agent"`**，包括写代码和临时辅助任务。接收 `/poteto-mode` 的聊天负责整个流程，不另启 `poteto-agent` 运行流程。分流技能 `how`、`why`、`interrogate`、`reflect`、`swarm` 自行指定多模型审阅所需的 `subagent_type`，不要覆盖。
+**流程步骤内启动的子代理使用 `subagent_type: "poteto-agent"`**，包括写代码和临时辅助任务。接收 `/poteto-mode` 的聊天负责整个流程，不另启 `poteto-agent` 运行流程。分流技能 `interrogate`、`reflect`、`swarm` 自行指定多模型审阅所需的 `subagent_type`，不要覆盖。
 
-**每次 `Task` 的默认设置。** 使用 `run_in_background: true`，包括向运行中代理追加指令或恢复，因为前台调用会阻塞当前轮次，让其他报告等待。使用 agent 模式，readonly 会剥离 MCP。传文件路径，不内联大段上下文。按角色显式配置模型，默认代码 `grok-4.7-xhigh-fast`，文字与判断 `claude-opus-5-5-xhigh`，可用 `/setup-pstack` 修改。代码任务按难度分级；跨领域设计、复杂并发、微妙算法等最难任务交给最强判断模型，无论需要理解模糊意图，还是按明确步骤精确执行。机械小改动用快速代码模型。
+**每次 `Task` 的默认设置。** 使用 `run_in_background: true`，包括向运行中代理追加指令或恢复，因为前台调用会阻塞当前轮次，让其他报告等待。使用 agent 模式，readonly 会剥离 MCP。传文件路径，不内联大段上下文。按角色显式配置模型，可用 `/setup-pstack` 修改。代码、文字与判断默认 `claude-opus-5-5-xhigh`。代码任务按难度分级；跨领域设计、复杂并发、微妙算法等最难任务交给 `hardest tasks` 模型，默认 `claude-fable-5-2-max`，无论需要理解模糊意图，还是按明确步骤精确执行。机械小改动交给 `swarm workers` 模型，默认 `claude-opus-5-5-high-fast`。评审与设计组合默认分别启动一个 `claude-fable-5-2-high`、`claude-opus-5-5-high-fast` 和 `gemini-4-carbon-high` 候选代理。
 
-规则中的角色行覆盖默认值及分流技能模型；无行则保留默认，`inherit-parent`、`auto` 则省略 Task 的 `model`，使用父聊天模型。代码流程分别读取 `feature, refactoring`、`bug-fix`、`perf-issue`、`hillclimb`；最难任务读取 `hardest tasks`；文字与判断读取 `judgment and prose`。
+`/setup-pstack` 规则中的角色行覆盖这些默认值及分流技能 `arena`、`swarm`、`architect`、`interrogate`、`reflect` 的模型选择；无行则保留默认，`inherit-parent`、`auto` 则省略 Task 的 `model`，使用父聊天模型。代码流程分别读取 `feature, refactoring`、`bug-fix`、`perf-issue`、`hillclimb`；最难任务读取 `hardest tasks`；文字与判断读取 `judgment and prose`。规则没有 `# defaults: 2` 行时，说明它由旧版配置流程写入。继续遵守现有角色行，并在每个会话中提醒用户一次，重新运行 `/setup-pstack`。
 
-**模型匹配任务。** 每次启动从角色配置或默认值开始选择推理级别与速度。预算默认从 xhigh 起步；最难或最微妙任务提高一级，最高 max；判断任务降低一级；常规任务降低两级或更多。只有 CI 或主干失败、或有人此刻被结果阻塞时才算紧急，使用快速模式。其他情况去掉 `-fast`，用标准速度。验证例外，保持 `swarm workers` 的模型与速度，默认 `grok-4.7-xhigh-fast`。
+**模型匹配任务。** 每次启动从角色配置或默认值开始选择任务所需的推理级别与速度。`/setup-pstack` 预算设定每个角色的起始级别，默认 xhigh 或 high，`hardest tasks` 默认 max。最难或最微妙任务提高一级，最高 max；判断任务降低一级；常规任务降低两级或更多。只有 CI 或主干失败、或有人此刻被结果阻塞时才算紧急，使用快速模式。其他情况去掉 `-fast`，用标准速度。验证例外，保持 `swarm workers` 的模型与速度，默认 `claude-opus-5-5-high-fast`。
 
-只调整推理级别和 fast，不改变角色指定系列，保持评审多样性。没有对应标识时用最近标识。`auto`、`inherit-parent` 始终保持父模型。Task 拒绝调整后标识时，不再试其他调整值，改用角色配置或默认并说明；仍拒绝，则按调用技能的回退规则。Task 错误说明模型无效，或有效列表未包含该标识，就算拒绝，绝不再次传入，也跳过重复回退。调用技能无回退时，选择错误列表中该系列最接近的有效标识；没有就省略 `model`。回退耗尽且未说明下一步时，也省略 `model`，两种情况均说明。
+只调整推理级别和 fast，不改变角色指定系列，保持评审多样性。Fable（`claude-fable-*`）独立于其他 Claude 模型，属于自己的系列。没有对应级别与速度的标识时用最近标识。Gemini 没有 xhigh、max 或 fast 标识，因此任务要求 high 或更高级别时，Gemini 子代理使用 high，例如 `gemini-4-carbon-high`。Fable 5.2 没有 fast 标识，因此紧急任务仍使用标准速度并保持推理级别。`auto`、`inherit-parent` 始终保持父模型。Task 拒绝调整后标识时，不再试其他调整值，改用角色配置或默认并说明；仍拒绝，则按调用技能的回退规则。Task 错误说明模型无效，或有效列表未包含该标识，就算拒绝，绝不再次传入，也跳过重复回退。调用技能无回退时，选择错误列表中该系列最接近的有效标识；没有就省略 `model`，让子代理使用父模型。回退耗尽且未说明下一步时，也省略 `model`，两种情况均说明。
 
 你对每个子代理成果负责。检查差异，自己写总结，不照搬其自述。第二意见是用相同提示词问不同模型，一致结论有较高参考价值。
 
@@ -187,7 +186,7 @@ color: yellow
 - [playbooks/worktree-cleanup.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-worktree-cleanup)
 - [references/bugbot-triage.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-references-bugbot-triage)
 
-[原文配套脚本目录](https://github.com/duo2530/plugins/tree/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/scripts)
+[原文配套脚本目录](https://github.com/cursor/plugins/tree/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/poteto-mode/scripts)
 
 ---
 

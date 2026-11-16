@@ -1,7 +1,7 @@
 # Show me your work：记录决策过程
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/show-me-your-work/SKILL.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/show-me-your-work/SKILL.md) · 源码版本 `6b0300214a09` · [Issue #7](https://github.com/duo2530/plugins/issues/7)
+> 简体中文译文 · [原文 `pstack/skills/show-me-your-work/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/show-me-your-work/SKILL.md) · 源码版本 `bf0c7cd80abd` · [Issue #7](https://github.com/duo2530/plugins/issues/7)
 > 文中的操作指令、模型名称和工具要求均译自该版本原文。Wiki 用于阅读；安装或执行技能请使用仓库源文件。
 <!-- /provenance -->
 
@@ -89,9 +89,9 @@ ts	phase	decision	why	evidence	result
 
 <!-- navigation -->
 
-[原文配套脚本目录](https://github.com/duo2530/plugins/tree/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/show-me-your-work/scripts)
+[原文配套脚本目录](https://github.com/cursor/plugins/tree/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/show-me-your-work/scripts)
 
-[决策日志表头](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/show-me-your-work/references/decision-log-template.tsv)
+[决策日志表头](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/show-me-your-work/references/decision-log-template.tsv)
 
 ---
 

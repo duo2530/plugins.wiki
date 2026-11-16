@@ -1,7 +1,7 @@
 # Poteto 帮助
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/poteto-help/SKILL.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-help/SKILL.md) · 源码版本 `6b0300214a09`
+> 简体中文译文 · [原文 `pstack/skills/poteto-help/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/poteto-help/SKILL.md) · 源码版本 `bf0c7cd80abd`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -35,15 +35,15 @@ disable-model-invocation: true
 2. [`/setup-pstack`](https://github.com/duo2530/plugins/wiki/Setup-pstack) 选预算与角色模型，写对新聊天生效的规则。项目尚无验证和形式化验证技能时，各提议生成一次。
 3. 用 `/poteto-mode`、目标、能通过或失败的完成检查开始真实任务。
 
-安装本身不改变行为，须调用技能。只有 `/setup-pstack` 会按自然语言自动加载。详见 [README](https://github.com/duo2530/plugins/wiki/README)、[指南第 1 页](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/docs/guide/01-setup.md)。按 [提示词指南](https://github.com/duo2530/plugins/wiki/Poteto-help-references-prompting) 帮用户组织首次任务。
+安装本身不改变行为，须调用技能。只有 `/setup-pstack` 会按自然语言自动加载。详见 [README](https://github.com/duo2530/plugins/wiki/README)、[指南第 1 页](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/docs/guide/01-setup.md)。按 [提示词指南](https://github.com/duo2530/plugins/wiki/Poteto-help-references-prompting) 帮用户组织首次任务。
 
 成本来自额外子代理与评审组合。重跑配置可选更小预算、便宜模型；`auto`、`inherit-parent` 用聊天模型，聊天用 Auto 或便宜模型时可省 token。评审列表每项一个子代理，缩短即减少。严谨任务才用模式。
 
-pstack 为 Cursor 构建，也可在 Claude Code 用 `/plugin marketplace add cursor/plugins`、`/plugin install pstack@cursor-plugins` 安装，命令加 `pstack:`，例如 `/pstack:poteto-mode`。[适配器](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/docs/harness/claude-code.md) 说明名称映射，Bugbot、Automations 等专属步骤跳过并说明。其他工具可读取 Agent Skills 格式，但多角色模型子代理、Custom Modes、`/loop` 等 Cursor 功能未必可用。
+pstack 为 Cursor 构建，也可在 Claude Code 用 `/plugin marketplace add cursor/plugins`、`/plugin install pstack@cursor-plugins` 安装，命令加 `pstack:`，例如 `/pstack:poteto-mode`。[适配器](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/docs/harness/claude-code.md) 说明名称映射，Bugbot、Automations 等专属步骤跳过并说明。其他工具可读取 Agent Skills 格式。但大多数工作流技能，包括 `/poteto-mode`、`/how` 和 `/teach`，会启动 Cursor 子代理，其中部分按角色选模型；Custom Modes 和 `/loop` 也是 Cursor 功能，因此这些部分在其他工具中未必可用。
 
 ## 开始任务
 
-`/poteto-mode` 匹配流程、把步骤复制到待办并按需调用技能。跳过步骤保留 `skip: <reason>`。好提示词写目标和完成判断，不手列技能顺序，以免删减、重排流程。帮助写之前读 [prompting.md](https://github.com/duo2530/plugins/wiki/Poteto-help-references-prompting)，示例见[指南第 2 页](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/docs/guide/02-poteto-mode.md)。
+`/poteto-mode` 匹配流程、把步骤复制到待办并按需调用技能。跳过步骤保留 `skip: <reason>`。好提示词写目标和完成判断，不手列技能顺序，以免删减、重排流程。帮助写之前读 [prompting.md](https://github.com/duo2530/plugins/wiki/Poteto-help-references-prompting)，示例见[指南第 2 页](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/docs/guide/02-poteto-mode.md)。
 
 - Enter 只把技能附到一条消息，随后会淡出上下文。
 - Mac Option+Enter、Windows Alt+Enter，或技能项 Use as Mode，启用 Custom Mode，每轮保留直到退出，又不影响普通聊天。
@@ -102,11 +102,11 @@ pstack 为 Cursor 构建，也可在 Claude Code 用 `/plugin marketplace add cu
 
 流程是模式内的步骤列表，不是技能，没有斜杠命令。描述任务即可选择，也可用“babysit this pr”“check on pr 123”选择 Babysit，仅到可合并，不默认合并；“land the stack”选 Shipping；“take over this branch”选 Session pickup；“pause safely”选 Pause safely；“full autopilot on this queue”选全自动，“autopilot, don't merge”选只构建；“run the eval playbook”选 Eval。
 
-未开启模式时，相同短语可能调用 Cursor 自身技能。完整清单见 [`poteto-mode`](https://github.com/duo2530/plugins/wiki/Poteto-mode)，PR 相关见[指南第 6 页](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/docs/guide/06-verify-and-ship.md)。
+未开启模式时，相同短语可能调用 Cursor 自身技能。完整清单见 [`poteto-mode`](https://github.com/duo2530/plugins/wiki/Poteto-mode)，PR 相关见[指南第 6 页](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/docs/guide/06-verify-and-ship.md)。
 
 pstack 无规划技能，可配合 Plan Mode。跨阶段或依赖 PR 的计划使用 [Multi-phase plan](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-multi-phase-plan)，只写计划、不实现。设计问题先用 Prototype 或 architect 在代码中确定。
 
-原则是单规则技能，模式会读并引用，用户通常按名称引导，例如“apply prove it works，展示真实结果”。也可输入 `/principle-<name>` 按需加载。[指南第 8 页](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/docs/guide/08-principles.md) 有清单。
+原则是单规则技能，模式会读并引用，用户通常按名称引导，例如“apply prove it works，展示真实结果”。也可输入 `/principle-<name>` 按需加载。[指南第 8 页](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/docs/guide/08-principles.md) 有清单。
 
 ## 修正异常执行
 
@@ -118,14 +118,14 @@ pstack 无规划技能，可配合 Plan Mode。跨阶段或依赖 PR 的计划�
 | 花费超预期 | 参考设置节成本说明。 |
 | 技能没自动加载 | 只有 setup 自动按自然语言加载，其他须直接调用或由模式分流，模式不调用全部技能。 |
 | 并行覆盖文件 | 独立工作树，或各自机器的云代理。 |
-| 通宵忙却无成果 | loop 需要可通过或失败的检查，不是时长，见[第 7 页](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/docs/guide/07-overnight.md)。 |
+| 通宵忙却无成果 | loop 需要可通过或失败的检查，不是时长，见[第 7 页](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/docs/guide/07-overnight.md)。 |
 | 以构建通过宣称成功 | 要真实命令、流程、存储值、性能资料，应用 prove-it-works。 |
 
-偏离时用 [提示词指南](https://github.com/duo2530/plugins/wiki/Poteto-help-references-prompting) 的短句纠偏；更多见[第 10 页](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/docs/guide/10-recipes-and-pitfalls.md)。
+偏离时用 [提示词指南](https://github.com/duo2530/plugins/wiki/Poteto-help-references-prompting) 的短句纠偏；更多见[第 10 页](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/docs/guide/10-recipes-and-pitfalls.md)。
 
 ## 个性化
 
-`/automate-me` 从个人历史生成模式；`/reflect` 提炼本轮经验，由用户批准修改；`/poteto-mode write a skill for <workflow>` 走编写流程，评测流程盲测改动。失效技能单独 PR 修，不混进功能。详见[第 9 页](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/docs/guide/09-make-it-yours.md)。
+`/automate-me` 从个人历史生成模式；`/reflect` 提炼本轮经验，由用户批准修改；`/poteto-mode write a skill for <workflow>` 走编写流程，评测流程盲测改动。失效技能单独 PR 修，不混进功能。详见[第 9 页](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/docs/guide/09-make-it-yours.md)。
 
 ## 回复
 

@@ -1,5 +1,7 @@
 # 解释代理提示词模板
 
+> **历史译文：** 上游已在本次同步版本中删除此源文件。本页保留上次版本及原链接，仅供追溯，不属于当前技能的执行流程。请阅读当前 [How](https://github.com/duo2530/plugins/wiki/how%E2%80%90SKILL.md) 或 [Why](https://github.com/duo2530/plugins/wiki/Why)。
+
 <!-- provenance -->
 > 简体中文译文 · [原文 `pstack/skills/how/references/explainer-prompt.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/how/references/explainer-prompt.md) · 源码版本 `6b0300214a09`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。

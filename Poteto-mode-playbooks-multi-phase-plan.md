@@ -1,7 +1,7 @@
 # 多阶段或多 PR 计划
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/poteto-mode/playbooks/multi-phase-plan.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md) · 源码版本 `6b0300214a09`
+> 简体中文译文 · [原文 `pstack/skills/poteto-mode/playbooks/multi-phase-plan.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/poteto-mode/playbooks/multi-phase-plan.md) · 源码版本 `bf0c7cd80abd`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -15,7 +15,7 @@
 6. 跑 `node pstack/skills/poteto-mode/scripts/check-plan.mjs <plan.md>`，修全部输出。
 7. 提供路径与脚本结果，停止。用户明确批准才按指定流程执行。
 
-**验证。** 只有单元、实际运行、性能三项全通过才算 PR 已验证，测试单独不够。每验证块以此开头。实际运行必需，当前 PR SHA 上十条独立场景，按 **swarm** 用 `swarm workers`，默认 `grok-4.7-xhigh-fast`。每条明确场景、截图、通过条件，其中一条是 Regression lane against trunk，主干与当前版本跑同关键场景。主干无功能就记录，检查新增行为和用户终态，不编主干结果。性能两边都产出同指标；无同场景则另外隔离新增工作，给新增工作与端到端终态绝对预算，不比较不可比比例。写指标、交错探测、先测主干基线、具体失败数值。改交互的 PR 合并前须用户在聊天看截图视频；未改交互则写 `**Review gate.** None. <PR id> is not review-gated.`，下方不列检查框。
+**验证。** 只有单元、实际运行、性能三项全通过才算 PR 已验证，测试单独不够。每验证块以此开头。实际运行必需，当前 PR SHA 上十条独立场景，按 **swarm** 用 `swarm workers`，默认 `claude-opus-5-5-high-fast`。每条明确场景、截图、通过条件，其中一条是 Regression lane against trunk，主干与当前版本跑同关键场景。主干无功能就记录，检查新增行为和用户终态，不编主干结果。性能两边都产出同指标；无同场景则另外隔离新增工作，给新增工作与端到端终态绝对预算，不比较不可比比例。写指标、交错探测、先测主干基线、具体失败数值。改交互的 PR 合并前须用户在聊天看截图视频；未改交互则写 `**Review gate.** None. <PR id> is not review-gated.`，下方不列检查框。
 
 **控制技能。** 浏览器、Electron、Web 用 cursor-team-kit 的 control-ui，CLI/TUI 用 control-cli，原生移动用仓库模拟器技能。跨两界面两边都设验证。无控制技能列附录 C 风险，但实际块仍指定操作方式。
 
@@ -156,7 +156,7 @@ Each live lane runs on its own cloud VM at the PR head. Drive through `control-u
 
 ## Appendix D. Links and reading list
 
-<Docs to read before editing. Which PRs get `pstack/skills/how/SKILL.md` and `pstack/skills/interrogate/SKILL.md`. The trail per `pstack/skills/show-me-your-work/SKILL.md`.>
+<Docs to read before editing. Which PRs get `pstack/skills/interrogate/SKILL.md`. The trail per `pstack/skills/show-me-your-work/SKILL.md`.>
 ````
 
 **回复：** 计划路径、PR ID 与依赖、需用户审阅集合、原型证明及未证明内容、检查脚本输出。

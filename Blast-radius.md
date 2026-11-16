@@ -1,7 +1,7 @@
 # Blast radius：检查变更影响范围
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/blast-radius/SKILL.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/blast-radius/SKILL.md) · 源码版本 `6b0300214a09`
+> 简体中文译文 · [原文 `pstack/skills/blast-radius/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/blast-radius/SKILL.md) · 源码版本 `bf0c7cd80abd`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -33,10 +33,10 @@ disable-model-invocation: true
 
 ## 步骤
 
-1. 阅读差异、新增修改删除的符号，以及现在行为有什么不同，包括差异未直接说明的部分。用 `why` 第 2 步取得 PR 和提交。
+1. 阅读差异、新增修改删除的符号，以及现在行为有什么不同，包括差异未直接说明的部分。取得 PR 及其提交。
 2. 找到安全依赖的关键事实。例如某调用只删除已失效缓存条目、没有其他副作用。它一旦成立，许多风险就同时排除。把精力放在这里，而非长篇可能性清单。
 3. 继续追踪搜索之外的机制。读所调用库的源码、固定版本和本地补丁；确认微任务、卸载、清理、Solid 与 React 等执行时序；跟踪 API JSON、数据库列、协议格式、另一语言读取相同字节、功能开关和多层下游代码。
-4. 诚实评估风险发生概率和代价。保留确认风险，已检查排除的另列。遵循 `why` 的证据规则，引用真实位置；空结果也有意义，不编造调用方或 API。
+4. 诚实评估风险发生概率和代价。保留确认风险，已检查排除的另列。引用真实的 `file:line`；空结果也有意义，不编造调用方或 API。
 5. 编写并运行调用真实代码的脚本或测试，展示结果，证明关键事实。
 6. 大范围变更用 `arena`，让多个模型回答同一问题并合并发现，不同模型能找到不同真实缺陷。
 

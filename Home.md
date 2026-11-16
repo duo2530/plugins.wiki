@@ -1,8 +1,8 @@
 # pstack 中文文档
 
-本 Wiki 收录 `pstack/` 下全部 **61 个技能**、**56 份配套 Markdown 文档**，以及 pstack README，共 **118 份源文档**的简体中文译文。
+本 Wiki 收录 `pstack/` 下全部 **61 个技能**、**42 份配套 Markdown 文档**，以及 pstack README，共 **104 份当前源文档**的简体中文译文。
 
-对应源码版本 `6b0300214a09fd6029cfb7077043125758cd1fd2`，于 2026-11-08 核对。覆盖常规技能、24 个原则技能和 Benny 自动化中的 3 个操作技能，包含操作流程、提示词和参考材料。脚本、测试语料及生成的适配副本不重复翻译。
+对应源码版本 `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`，于 2026-11-16 核对。覆盖常规技能、24 个原则技能和 Benny 自动化中的 3 个操作技能，包含操作流程、提示词和参考材料。脚本、测试语料及生成的适配副本不重复翻译。
 
 每页注明原文路径和版本。命令、参数、配置键、代码示例及代码块内注释保留原文；自然语言示例提示词译为中文。指令与模型名称均来自此版本，阅读译文不等于当前环境具备相应工具。未收录的普通指南和脚本链接指向固定版本源码。
 
@@ -117,11 +117,6 @@
 - [references/feature-map-example/create-note.md](https://github.com/duo2530/plugins/wiki/Create-verification-create-note)
 - [references/feature-map-example/search.md](https://github.com/duo2530/plugins/wiki/Create-verification-search)
 
-### how
-
-- [references/explainer-prompt.md](https://github.com/duo2530/plugins/wiki/how%E2%80%90references%E2%80%90explainer%E2%80%90prompt.md)
-- [references/explorer-prompt.md](https://github.com/duo2530/plugins/wiki/how%E2%80%90references%E2%80%90explorer%E2%80%90prompt.md)
-
 ### poteto-help
 
 - [references/prompting.md](https://github.com/duo2530/plugins/wiki/Poteto-help-references-prompting)
@@ -169,20 +164,24 @@
 
 - [references/patterns.md](https://github.com/duo2530/plugins/wiki/Typescript-best-practices-references-patterns)
 
-### why
+## 历史参考文档
 
-- [references/epistemics.md](https://github.com/duo2530/plugins/wiki/Why-epistemics)
-- [references/investigator-prompt.md](https://github.com/duo2530/plugins/wiki/Why-investigator-prompt)
-- [references/source-playbook.md](https://github.com/duo2530/plugins/wiki/Why-source-playbook)
-- [references/sources/code-archaeology.md](https://github.com/duo2530/plugins/wiki/Why-code-archaeology)
-- [references/sources/databricks.md](https://github.com/duo2530/plugins/wiki/Why-databricks)
-- [references/sources/datadog.md](https://github.com/duo2530/plugins/wiki/Why-datadog)
-- [references/sources/incident-postmortem.md](https://github.com/duo2530/plugins/wiki/Why-incident-postmortem)
-- [references/sources/linear.md](https://github.com/duo2530/plugins/wiki/Why-linear)
-- [references/sources/notion.md](https://github.com/duo2530/plugins/wiki/Why-notion)
-- [references/sources/sentry.md](https://github.com/duo2530/plugins/wiki/Why-sentry)
-- [references/sources/slack.md](https://github.com/duo2530/plugins/wiki/Why-slack)
-- [references/synthesizer-prompt.md](https://github.com/duo2530/plugins/wiki/Why-synthesizer-prompt)
+本次上游将 `how`、`why` 简化为单文件技能，并删除以下 14 份参考文档。旧页面保留固定历史版本，不计入当前覆盖数量。
+
+- [how/references/explainer-prompt.md](https://github.com/duo2530/plugins/wiki/how%E2%80%90references%E2%80%90explainer%E2%80%90prompt.md)
+- [how/references/explorer-prompt.md](https://github.com/duo2530/plugins/wiki/how%E2%80%90references%E2%80%90explorer%E2%80%90prompt.md)
+- [why/references/epistemics.md](https://github.com/duo2530/plugins/wiki/Why-epistemics)
+- [why/references/investigator-prompt.md](https://github.com/duo2530/plugins/wiki/Why-investigator-prompt)
+- [why/references/source-playbook.md](https://github.com/duo2530/plugins/wiki/Why-source-playbook)
+- [why/references/sources/code-archaeology.md](https://github.com/duo2530/plugins/wiki/Why-code-archaeology)
+- [why/references/sources/databricks.md](https://github.com/duo2530/plugins/wiki/Why-databricks)
+- [why/references/sources/datadog.md](https://github.com/duo2530/plugins/wiki/Why-datadog)
+- [why/references/sources/incident-postmortem.md](https://github.com/duo2530/plugins/wiki/Why-incident-postmortem)
+- [why/references/sources/linear.md](https://github.com/duo2530/plugins/wiki/Why-linear)
+- [why/references/sources/notion.md](https://github.com/duo2530/plugins/wiki/Why-notion)
+- [why/references/sources/sentry.md](https://github.com/duo2530/plugins/wiki/Why-sentry)
+- [why/references/sources/slack.md](https://github.com/duo2530/plugins/wiki/Why-slack)
+- [why/references/synthesizer-prompt.md](https://github.com/duo2530/plugins/wiki/Why-synthesizer-prompt)
 
 ## 原翻译 Issue 对照
 
@@ -203,4 +202,4 @@
 
 ## 维护
 
-更新时对照每页固定版本，核对源文件变化、配套资料和链接，再更新版本标注。第一人称观点属于原作者。原项目采用 MIT 许可证，见 [原项目说明](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/README.md#license)。
+更新时对照每页固定版本，核对源文件变化、配套资料和链接，再更新版本标注。第一人称观点属于原作者。原项目采用 MIT 许可证，见 [原项目说明](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/README.md#license)。

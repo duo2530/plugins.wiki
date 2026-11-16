@@ -1,7 +1,7 @@
 # pstack
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/README.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/README.md) · 源码版本 `6b0300214a09` · [Issue #1](https://github.com/duo2530/plugins/issues/1)
+> 简体中文译文 · [原文 `pstack/README.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/README.md) · 源码版本 `bf0c7cd80abd` · [Issue #1](https://github.com/duo2530/plugins/issues/1)
 > 文中的操作指令、模型名称和工具要求均译自该版本原文。Wiki 用于阅读；安装或执行技能请使用仓库源文件。
 <!-- /provenance -->
 
@@ -33,7 +33,7 @@ Fork、改进，把它变成你自己的工具。欢迎 PR！
 
 Claude Code 默认关闭第三方市场自动更新，因此 pstack 保持在安装版本。要启用，运行 `/plugin`，打开 **marketplaces** 标签页，选择 `cursor-plugins`，再选 **enable auto-update**。单次手动更新使用 `claude plugin update pstack@cursor-plugins`。
 
-Claude Code 为插件命令和代理加前缀，因此 `/poteto-mode` 对应 `/pstack:poteto-mode`。[Claude Code 适配器](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/docs/harness/claude-code.md) 列出其他 Cursor 名称的映射。在 Claude Code 中，`/pstack:setup-pstack` 把模型选择写入 `~/.claude/rules/pstack-models.md`；需要 Bugbot 或 Automations 等 Cursor 专属功能的步骤会跳过，并附一行说明。
+Claude Code 为插件命令和代理加前缀，因此 `/poteto-mode` 对应 `/pstack:poteto-mode`。[Claude Code 适配器](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/docs/harness/claude-code.md) 列出其他 Cursor 名称的映射。在 Claude Code 中，`/pstack:setup-pstack` 把模型选择写入 `~/.claude/rules/pstack-models.md`；需要 Bugbot 或 Automations 等 Cursor 专属功能的步骤会跳过，并附一行说明。
 
 Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack) 中生成的 pstack 副本，包含本 README 和指南。修改 pstack 后，从仓库根目录运行 `node scripts/generate-pstack-harness-trees.mjs` 并提交结果。生成副本未同步时，CI 会失败。
 
@@ -44,9 +44,9 @@ Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/c
 1. 运行 [`/setup-pstack`](https://github.com/duo2530/plugins/wiki/Setup-pstack)，选择推理预算和模型。
 2. 处理需要严谨性的任务时，使用 [`/poteto-mode`](https://github.com/duo2530/plugins/wiki/Poteto-mode)。
 
-初次使用可阅读 [pstack 指南](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/docs/guide/README.md)，从设置、提示词、验证到通宵执行，完成第一个真实任务。遇到困难或不确定技能选择时，询问 [`/poteto-help`](https://github.com/duo2530/plugins/wiki/Poteto-help)。
+初次使用可阅读 [pstack 指南](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/docs/guide/README.md)，从设置、提示词、验证到通宵执行，完成第一个真实任务。遇到困难或不确定技能选择时，询问 [`/poteto-help`](https://github.com/duo2530/plugins/wiki/Poteto-help)。
 
-其他技能按场景使用，模式技能会按需调用。默认按模型优势分工：功能、重构、缺陷修复、性能和持续指标优化等代码任务交给 Grok；最困难的变更、文字写作和判断交给 Opus 5.5。默认评审组合是 Opus 5.5 与 Grok。可通过 [`/setup-pstack`](https://github.com/duo2530/plugins/wiki/Setup-pstack) 调整。
+其他技能按场景使用，模式技能会按需调用。默认按模型优势分工：功能、重构、缺陷修复、性能和持续指标优化等代码任务，以及文字写作和判断交给 Opus 5.5；最困难的变更交给 Fable 5.2。默认评审组合是 Fable 5.2、Opus 5.5 与 Gemini 4 Carbon。可通过 [`/setup-pstack`](https://github.com/duo2530/plugins/wiki/Setup-pstack) 调整。
 
 ## 用法
 
@@ -99,7 +99,7 @@ Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/c
 
 调用后，它会：
 
-1. 匹配[操作流程](https://github.com/duo2530/plugins/tree/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/poteto-mode/playbooks)，创建待办列表，将流程步骤逐字复制为开头的待办项。
+1. 匹配[操作流程](https://github.com/cursor/plugins/tree/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/poteto-mode/playbooks)，创建待办列表，将流程步骤逐字复制为开头的待办项。
 2. 执行步骤时分流到其他技能。
 3. 以使用者和维护者的视角回复，去除 AI 套话。
 
@@ -111,7 +111,7 @@ Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/c
 
 ## 技能
 
-[`/poteto-mode`](https://github.com/duo2530/plugins/wiki/Poteto-mode) 会在需要时运行大多数技能，包括 `how`、`why`、`architect`、`arena`、`swarm`、`interrogate`、`unslop`、`no-comments`、`technical-writing`、`tdd` 和各原则。需要直接调用时，参考下表。
+[`/poteto-mode`](https://github.com/duo2530/plugins/wiki/Poteto-mode) 会在需要时运行大多数技能，包括 `why`、`architect`、`arena`、`swarm`、`interrogate`、`unslop`、`no-comments`、`technical-writing`、`tdd` 和各原则。需要直接调用时，参考下表。
 
 ```text
 /how 我们如何取消运行？查找每个待取消运行时，有 N+1 查询问题吗？
@@ -129,9 +129,9 @@ Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/c
 | [`/poteto-mode`](https://github.com/duo2530/plugins/wiki/Poteto-mode) | 任何非简单任务的默认入口。 |
 | [`/poteto-help`](https://github.com/duo2530/plugins/wiki/Poteto-help) | 刚开始使用，或不知道选哪种技能、流程、原则。了解目标后回答相应问题，并给出可输入的提示词。仅在明确输入 `/poteto-help` 时运行。 |
 | [`/in-your-own-words`](https://github.com/duo2530/plugins/wiki/In-your-own-words) | 希望代理动手前复述目标和问题。仅在明确输入该命令时运行。 |
-| [`/sharpen`](https://github.com/duo2530/plugins/wiki/Sharpen) | 发送前深化提示词，补充专业人士会考虑的原始材料、方法、工具和外部验证。返回改写提示词，保留属于你的选择，不执行任务。仅明确输入 `/sharpen` 时运行。 |
+| [`/sharpen`](https://github.com/duo2530/plugins/wiki/Sharpen) | 发送前深化提示词，补充专业人士会考虑的原始材料、方法、工具和外部验证。返回改写提示词，要求代理先做原型来确定实验能解决的选择，把产品和偏好选择留给你，不执行任务。仅明确输入 `/sharpen` 时运行。 |
 | [`/how`](https://github.com/duo2530/plugins/wiki/how%E2%80%90SKILL.md) | 逐步了解子系统如何运行。 |
-| [`/why`](https://github.com/duo2530/plugins/wiki/Why) | 了解为何这样构建。运行时发现 MCP，并行查版本控制、工单、长篇文档、即时聊天、基础设施可观测性、错误跟踪、分析仓库。 |
+| [`/why`](https://github.com/duo2530/plugins/wiki/Why) | 了解为何这样构建。从历史记录作答，而不是从代码推测：阅读引入目标的提交与 PR 讨论及后续各次变更，线索不足再查其他来源。引用作者的表述，标明自己的推断，并说明记录没有回答什么。 |
 | [`/recall`](https://github.com/duo2530/plugins/wiki/Recall) | 开始或恢复任务前，从个人聊天和共享记录重建某主题近期上下文，返回当前状态简报。 |
 | [`/ketchup`](https://github.com/duo2530/plugins/wiki/Ketchup) | 用平实语言和小图回顾本聊天自上次发言后的变化。列出所有等待你决定的事项，使你只读回复就能决策，必要时可以较长。 |
 | [`/ketchup-video`](https://github.com/duo2530/plugins/wiki/Ketchup-video) | 将 `/ketchup` 进展回顾做成带字幕的短幻灯片视频，并在下方文字列出待决策事项。 |
@@ -201,11 +201,11 @@ Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/c
 
 [`/poteto-mode`](https://github.com/duo2530/plugins/wiki/Poteto-mode) 在接收它的聊天内运行。该聊天负责流程、待办和所有子代理启动。
 
-pstack 提供 [`subagent_type: "poteto-agent"`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/agents/poteto-agent.md)，作为执行期间委派代理的包装。它动手前会完整读取 `poteto-mode`，包括内联原则索引。用 `generalPurpose` 替代会跳过读取并偏离要求。不要另启 `poteto-agent` 执行整个流程本身。
+pstack 提供 [`subagent_type: "poteto-agent"`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/agents/poteto-agent.md)，作为执行期间委派代理的包装。它动手前会完整读取 `poteto-mode`，包括内联原则索引。用 `generalPurpose` 替代会跳过读取并偏离要求。不要另启 `poteto-agent` 执行整个流程本身。
 
-[`/poteto-mode`](https://github.com/duo2530/plugins/wiki/Poteto-mode) 与 [`subagent_type: "poteto-agent"`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/agents/poteto-agent.md) 使用同一个包装。
+[`/poteto-mode`](https://github.com/duo2530/plugins/wiki/Poteto-mode) 与 [`subagent_type: "poteto-agent"`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/agents/poteto-agent.md) 使用同一个包装。
 
-另有 [Comment Sicko](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/agents/comment-sicko.md)，只读审阅代码注释，通过 `subagent_type: "comment-sicko"` 使用。通常经 [`/no-comments`](https://github.com/duo2530/plugins/wiki/No-comments) 调用，而非直接调用。
+另有 [Comment Sicko](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/agents/comment-sicko.md)，只读审阅代码注释，通过 `subagent_type: "comment-sicko"` 使用。通常经 [`/no-comments`](https://github.com/duo2530/plugins/wiki/No-comments) 调用，而非直接调用。
 
 ## 原则
 
@@ -265,13 +265,13 @@ Cursor 已有优秀的 Plan 模式，适合搭配 pstack。但我个人不相信
 
 模型也可配置。输入 [`/setup-pstack`](https://github.com/duo2530/plugins/wiki/Setup-pstack)，检测你有权限使用的模型，写入一条始终应用的小规则，将代码、判断、评审组合等角色映射到模型。各技能读取该规则，缺失时使用合理默认值，因此只需覆盖想改的部分。
 
-默认值改变时，旧规则仍固定旧值。删除相关角色行或整个文件，再运行 `/setup-pstack`。重新运行会保留模型不同于当前默认值的角色。
+默认值改变时，旧规则会继续固定旧值，直到再次运行 `/setup-pstack`。重跑会替换它能识别的旧默认值，并保留其他模型不同于默认值的角色。要解除它无法识别的固定值，先删除对应角色行或整个文件。
 
 ## 自动化
 
-pstack 提供默认未启用的 [benny 自动化包](https://github.com/duo2530/plugins/tree/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/automations/benny)。Benny 分流 Slack 问题报告，再用真实 UI 证据复现和修复确认的缺陷。其文件未注册为斜杠技能。
+pstack 提供默认未启用的 [benny 自动化包](https://github.com/cursor/plugins/tree/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/automations/benny)。Benny 分流 Slack 问题报告，再用真实 UI 证据复现和修复确认的缺陷。其文件未注册为斜杠技能。
 
-配置时，让 Cursor 阅读 [`FOR_AGENTS.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/automations/benny/FOR_AGENTS.md)。设置会把包复制到目标仓库 `.cursor/automations/benny/`，在那里启用 pstack 共享技能，并将用户配置保留在包外。Benny 运行于 Cursor Automations，因此仅支持 Cursor。
+配置时，让 Cursor 阅读 [`FOR_AGENTS.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/automations/benny/FOR_AGENTS.md)。设置会把包复制到目标仓库 `.cursor/automations/benny/`，在那里启用 pstack 共享技能，并将用户配置保留在包外。Benny 运行于 Cursor Automations，因此仅支持 Cursor。
 
 ## 许可证
 

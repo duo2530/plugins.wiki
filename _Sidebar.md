@@ -71,3 +71,7 @@
 - [reproduce-and-fix-issues](https://github.com/duo2530/plugins/wiki/Benny-reproduce-and-fix-issues)
 - [setup-benny](https://github.com/duo2530/plugins/wiki/Benny-setup-benny)
 - [triage-issue-reports](https://github.com/duo2530/plugins/wiki/Benny-triage-issue-reports)
+
+**版本与历史**
+
+- [当前版本与历史参考文档](https://github.com/duo2530/plugins/wiki/Home#历史参考文档)

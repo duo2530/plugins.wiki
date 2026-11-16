@@ -1,7 +1,7 @@
 # 复盘综合提示词
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/reflect/references/synthesizer.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/reflect/references/synthesizer.md) · 源码版本 `6b0300214a09`
+> 简体中文译文 · [原文 `pstack/skills/reflect/references/synthesizer.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/reflect/references/synthesizer.md) · 源码版本 `bf0c7cd80abd`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -28,7 +28,7 @@
 - 只接受父代理实际使用的技能工具。该用未触发则调描述，其他以 skill-not-used 拒绝。
 - 接受正文修改前读目标。已清楚覆盖则 already-covered，问题是执行；规则埋太深或太弱则接受，但改措辞位置，不重复添加。
 
-丢弃会漂移的实现细节，例如某 SHA 的字符除四启发式、特定技能 175 token 超 80、某日 Bugbot 正则问题、具体模型重命名。保留模式，例如触发检测闭合正则枚举脆弱、改模式验证结构；描述触发关键词前置的 60/40 比例；技能脚本用自带锁的 bun 而非 pnpm 工作区；路径触发放 paths 而非描述。
+丢弃会漂移的实现细节，例如某 SHA 的字符除四启发式、特定技能 175 token 超 80、某日 Bugbot 正则问题、在 `settings.ts` 中把 `parseConfig` 重命名为 `loadConfig`。保留模式，例如触发检测闭合正则枚举脆弱、改模式验证结构；描述触发关键词前置的 60/40 比例；技能脚本用自带锁的 bun 而非 pnpm 工作区；路径触发放 paths 而非描述。
 
 ## 输出格式
 

@@ -1,7 +1,7 @@
 # Benny：复现与修复问题
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/automations/benny/skills/reproduce-and-fix-issues/SKILL.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/automations/benny/skills/reproduce-and-fix-issues/SKILL.md) · 源码版本 `6b0300214a09`
+> 简体中文译文 · [原文 `pstack/automations/benny/skills/reproduce-and-fix-issues/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/automations/benny/skills/reproduce-and-fix-issues/SKILL.md) · 源码版本 `bf0c7cd80abd`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -66,7 +66,7 @@ disable-model-invocation: true
 
 ## 6. 研究报告
 
-读完整线程和工单，收集确切路径、预期实际、分叉状态、频率、版本环境平台、附件错误、候选代码区域。看截图视频，可让只读代理调查历史、测试想法、影响范围、媒体，各窄问题并禁止 Slack 写。用 **how** 追机制，**why** 查回归和防御历史，提出竞争假设及区分证据。
+读完整线程和工单，收集确切路径、预期实际、分叉状态、频率、版本环境平台、附件错误、候选代码区域。看截图视频，可让只读代理调查历史、测试想法、影响范围、媒体，各窄问题并禁止 Slack 写。在仓库中追踪该动作，用 pstack 的 **why** 查回归和防御代码历史，提出竞争假设及区分证据。
 
 ## 7. 复现
 

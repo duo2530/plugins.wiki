@@ -1,7 +1,7 @@
 # Architect：先设计结构
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/architect/SKILL.md`](https://github.com/duo2530/plugins/blob/6b0300214a09fd6029cfb7077043125758cd1fd2/pstack/skills/architect/SKILL.md) · 源码版本 `6b0300214a09`
+> 简体中文译文 · [原文 `pstack/skills/architect/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/architect/SKILL.md) · 源码版本 `bf0c7cd80abd`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -25,7 +25,7 @@ disable-model-invocation: true
 
 ## 阶段 A：理解问题
 
-为新代码涉及的每个系统建立真实理解。对相关子系统运行 **how**，产出该技能要求的架构解释。只报文件名不算完成调查。如果设计改变职责归属或分层，还要对现有结构运行 **why**，让历史理由成为约束，而非猜测。
+为新代码涉及的每个系统建立真实理解。追踪相关子系统，并为每个子系统写出架构解释。只报文件名不算完成调查。如果设计改变职责归属或分层，还要对现有结构运行 **why**，让历史理由成为约束，而非猜测。
 
 只有真正从零开始、没有周边系统需要集成时才跳过阶段 A。
 
@@ -33,7 +33,7 @@ disable-model-invocation: true
 
 将设计草图任务和阶段 A 的调查产物交给 **arena**，每个候选代理使用 `references/runner-prompt.md`。
 
-使用 `pstack-models.mdc` 的 `architect runners` 行，而非 `arena runners`。规则或该行缺失时，用 `claude-opus-5-5-xhigh` 和 `grok-4.7-xhigh-fast`。别名与被拒绝模型按 **arena** 阶段 A 的规则处理。
+使用 `pstack-models.mdc` 的 `architect runners` 行，而非 `arena runners`。规则或该行缺失时，用 `claude-fable-5-2-high`、`claude-opus-5-5-high-fast` 和 `gemini-4-carbon-high`。别名与被拒绝模型按 **arena** 阶段 A 的规则处理。
 
 设计至少两次。即使首个方案看似足够，综合前也必须得到两个结构不同的候选方案。这是 **exhaust-the-design-space** 的具体应用，比较完整结构，而非同一结构里的局部修补。
 
@@ -74,7 +74,7 @@ Arena 返回一个综合设计包，其综合决策填入理由文档的“Synth
 
 推倒重来时：
 
-1. 对已构建部分重新运行 **how**。
+1. 追踪已构建部分。
 2. 按第一性原理，假设新约束从第一天就存在，重新设计。
 3. 按 **subtract-before-you-add** 先减后加，新草图在增长前应比旧草图小。
 4. 返回阶段 B，重新运行 arena。
