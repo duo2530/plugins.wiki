@@ -154,38 +154,6 @@
 
 - [references/patterns.md](https://github.com/duo2530/plugins/wiki/Typescript-best-practices-references-patterns)
 
-## 历史参考文档
-
-2026-11-16 上游将 `how`、`why` 简化为单文件技能，并删除以下 14 份参考文档。旧页面保留固定历史版本，不计入当前覆盖数量。
-
-- [how/references/explainer-prompt.md](https://github.com/duo2530/plugins/wiki/how%E2%80%90references%E2%80%90explainer%E2%80%90prompt.md)
-- [how/references/explorer-prompt.md](https://github.com/duo2530/plugins/wiki/how%E2%80%90references%E2%80%90explorer%E2%80%90prompt.md)
-- [why/references/epistemics.md](https://github.com/duo2530/plugins/wiki/Why-epistemics)
-- [why/references/investigator-prompt.md](https://github.com/duo2530/plugins/wiki/Why-investigator-prompt)
-- [why/references/source-playbook.md](https://github.com/duo2530/plugins/wiki/Why-source-playbook)
-- [why/references/sources/code-archaeology.md](https://github.com/duo2530/plugins/wiki/Why-code-archaeology)
-- [why/references/sources/databricks.md](https://github.com/duo2530/plugins/wiki/Why-databricks)
-- [why/references/sources/datadog.md](https://github.com/duo2530/plugins/wiki/Why-datadog)
-- [why/references/sources/incident-postmortem.md](https://github.com/duo2530/plugins/wiki/Why-incident-postmortem)
-- [why/references/sources/linear.md](https://github.com/duo2530/plugins/wiki/Why-linear)
-- [why/references/sources/notion.md](https://github.com/duo2530/plugins/wiki/Why-notion)
-- [why/references/sources/sentry.md](https://github.com/duo2530/plugins/wiki/Why-sentry)
-- [why/references/sources/slack.md](https://github.com/duo2530/plugins/wiki/Why-slack)
-- [why/references/synthesizer-prompt.md](https://github.com/duo2530/plugins/wiki/Why-synthesizer-prompt)
-
-### 2026-12-04 归档
-
-本次上游删除 Architect 的 3 份参考文档、Reflect 的 4 份参考文档和 Orchestrate 流程，共 8 份。以下页面保留原固定版本，不计入当前覆盖数量。
-
-- [architect/references/design-red-flags.md](https://github.com/duo2530/plugins/wiki/Architect-references-design-red-flags)
-- [architect/references/rationale-template.md](https://github.com/duo2530/plugins/wiki/Architect-references-rationale-template)
-- [architect/references/runner-prompt.md](https://github.com/duo2530/plugins/wiki/Architect-references-runner-prompt)
-- [poteto-mode/playbooks/orchestrate.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-orchestrate)
-- [reflect/references/divergent-reviewer.md](https://github.com/duo2530/plugins/wiki/Reflect-references-divergent-reviewer)
-- [reflect/references/judgment-reviewer.md](https://github.com/duo2530/plugins/wiki/Reflect-references-judgment-reviewer)
-- [reflect/references/synthesizer.md](https://github.com/duo2530/plugins/wiki/Reflect-references-synthesizer)
-- [reflect/references/tooling-reviewer.md](https://github.com/duo2530/plugins/wiki/Reflect-references-tooling-reviewer)
-
 ## 原翻译 Issue 对照
 
 | Issue | 译文 |
@@ -205,8 +173,10 @@
 
 ## 本次同步
 
-基准 `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7` → 当前 `37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98`。新增 3 份译文，修订 50 份源文档对应内容，沿用 46 份未变更译文，本次归档 8 份，累计保留 22 份历史译文。
+基准 `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7` → 当前 `37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98`。新增 3 份译文，修订 50 份源文档对应内容，沿用 46 份未变更译文，上游已删除的 22 份旧译文页面已全部删除。
 
 ## 维护
+
+上游删除源文件时，同步删除对应译文页面及目录链接，不保留历史译文。
 
 更新时对照每页固定版本，核对源文件变化、配套资料和链接，再更新版本标注。第一人称观点属于原作者。原项目采用 MIT 许可证，见 [原项目说明](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/README.md#license)。

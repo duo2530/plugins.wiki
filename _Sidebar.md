@@ -72,9 +72,9 @@
 - [setup-benny](https://github.com/duo2530/plugins/wiki/Benny-setup-benny)
 - [triage-issue-reports](https://github.com/duo2530/plugins/wiki/Benny-triage-issue-reports)
 
-**版本与历史**
+**版本与维护**
 
-- [当前版本与历史参考文档](https://github.com/duo2530/plugins/wiki/Home#历史参考文档)
+- [当前版本与维护规则](https://github.com/duo2530/plugins/wiki/Home#维护)
 
 **新增技能与工作者规则**
 
