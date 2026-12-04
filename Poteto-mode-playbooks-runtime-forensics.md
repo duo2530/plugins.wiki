@@ -1,14 +1,14 @@
 # 运行时取证
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/poteto-mode/playbooks/runtime-forensics.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/poteto-mode/playbooks/runtime-forensics.md) · 源码版本 `bf0c7cd80abd`
+> 简体中文译文 · [原文 `pstack/skills/poteto-mode/playbooks/runtime-forensics.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/poteto-mode/playbooks/runtime-forensics.md) · 源码版本 `37d9c327ff9d`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
 **在真实进程插桩，负责诊断，不凭源码猜。交付有引用诊断，不修复。**
 
 1. 通过控制技能捕获真实信号：空转 CPU 分析、泄漏堆快照、视觉异常 CDP 跟踪。
-2. 大产物交子代理解析，按 Subagents 选推理速度，主线程只留关键证据：热点函数、泄漏对象到 GC 根的保留链、无输入仍触发循环。
+2. 大产物交子代理解析，按 Subagents 选推理级别，主线程只留关键证据：热点函数、泄漏对象到 GC 根的保留链、无输入仍触发循环。
 3. 相信前先证明机制。运行进程用 CDP eval 插桩，或不重载地临时修改，低成本确认。
 4. 对应源码文件、符号、分配或调度行。
 5. 检查点 `throughput checkpoint: n/a, read-only forensics`。

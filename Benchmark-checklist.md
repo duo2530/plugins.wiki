@@ -1,7 +1,7 @@
 # 基准测量检查清单
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/benchmark-checklist/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/benchmark-checklist/SKILL.md) · 源码版本 `bf0c7cd80abd`
+> 简体中文译文 · [原文 `pstack/skills/benchmark-checklist/SKILL.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/benchmark-checklist/SKILL.md) · 源码版本 `37d9c327ff9d`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -36,7 +36,7 @@ disable-model-invocation: true
 - 先给结论：更快、更慢、没有可测差异、无法确定。
 - 数字附单位、次数、范围、瓶颈。例如“p50 从 41 ms 到 33 ms，每方 7 次的中位数，修改后 32–35 ms，受单核 JSON 解析限制”。
 - 声称差异却无法指出瓶颈、一方未调优、或未检查第 4、7 项时，结论为无法确定，说明缺口。
-- 按 Opening a PR，PR 正文只保留一个主要数字，详细运行、范围和瓶颈证据放链接产物或笔记。
+- PR 正文只保留一个主要数字，详细运行、范围和瓶颈证据放链接产物或笔记。
 
 ## 其他性能资料
 

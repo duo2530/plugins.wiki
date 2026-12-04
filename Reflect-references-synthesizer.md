@@ -1,5 +1,7 @@
 # 复盘综合提示词
 
+> **历史译文：** 此源文件已在本次同步版本中删除。本页保留原版本与译文供追溯，不属于当前流程。请阅读当前 [Reflect](https://github.com/duo2530/plugins/wiki/Reflect)。
+
 <!-- provenance -->
 > 简体中文译文 · [原文 `pstack/skills/reflect/references/synthesizer.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/reflect/references/synthesizer.md) · 源码版本 `bf0c7cd80abd`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。

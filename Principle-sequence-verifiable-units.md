@@ -1,7 +1,7 @@
 # 按可验证单元推进
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/principle-sequence-verifiable-units/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/principle-sequence-verifiable-units/SKILL.md) · 源码版本 `bf0c7cd80abd`
+> 简体中文译文 · [原文 `pstack/skills/principle-sequence-verifiable-units/SKILL.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/principle-sequence-verifiable-units/SKILL.md) · 源码版本 `37d9c327ff9d`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -11,15 +11,11 @@ description: 用于多步骤批量检查、迁移、同类修改，以及提交�
 disable-model-invocation: true
 ```
 
-将工作按小单元排序，每个结束时都能检查，当前单元通过前不进入下一个。
+把工作安排成小单元，每个单元结束时都处于可检查的状态。当前单元的检查未通过前，不推进下一单元。
 
-**原因。** 在引入问题的单元立即发现，定位便宜；一批完成后才发现，问题被埋住，后续又建立在坏基础上。按相同顺序交付，让审阅者看到先失败后通过的证据。
+批量修改、迁移或一连串类似编辑中，每个单元都形成闭环：已知良好状态、一次变更、运行检查、继续。即使用工具执行编辑，也要运行逐单元检查。
 
-**执行。** 批量检查、迁移、同类编辑时，每次变更后验证再继续。每个单元包含已知良好状态、一次修改、运行检查。先变基到干净主干，确保检查针对真实基线。工具执行修改时，逐单元检查几乎免费，也必须做。
-
-**交付。** 按证明顺序组织提交和 PR。典型是先提交失败测试，再在其上提交修复；也可以先删减后调整结构、先捕获基线后处理、先基础结构后功能。每个提交独立可交付，整个顺序形成论证。
-
-本原则补充 **prove-it-works** 和 **build-the-lever**：前者让检查真实，后者让逐单元检查便宜。
+按能证明工作正确的顺序交付：先失败测试，再修复；先删减，再调整结构；先基准，再实验变更。每个提交都可独立落地。
 
 <!-- navigation -->
 

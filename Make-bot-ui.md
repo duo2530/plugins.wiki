@@ -1,13 +1,16 @@
 # 创建机器人 UI
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/make-bot-ui/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/make-bot-ui/SKILL.md) · 源码版本 `bf0c7cd80abd`
+> 简体中文译文 · [原文 `pstack/skills/make-bot-ui/SKILL.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/make-bot-ui/SKILL.md) · 源码版本 `37d9c327ff9d`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
 ```yaml
 name: make-bot-ui
 description: 构建通过 webhook 唤醒 Grok Bot 的自定义页面、仪表板或按钮，要求用户提供发送密钥，或将 UI 暴露在 Tailscale 时使用。
+  Use when building a custom UI (page, dashboard, buttons) that should wake a
+  Grok Bot over a webhook, when the user must provide a webhook sender key, or
+  when exposing that UI on Tailscale.
 disable-model-invocation: true
 ```
 

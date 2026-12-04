@@ -75,3 +75,9 @@
 **版本与历史**
 
 - [当前版本与历史参考文档](https://github.com/duo2530/plugins/wiki/Home#历史参考文档)
+
+**新增技能与工作者规则**
+
+- [No prose：审查代理文档](https://github.com/duo2530/plugins/wiki/No-prose)
+- [Reframe：专业术语](https://github.com/duo2530/plugins/wiki/Reframe)
+- [Poteto 工作者规则](https://github.com/duo2530/plugins/wiki/Poteto-mode-worker)

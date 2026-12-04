@@ -1,7 +1,7 @@
 # 基础思考
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/principle-foundational-thinking/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/principle-foundational-thinking/SKILL.md) · 源码版本 `bf0c7cd80abd`
+> 简体中文译文 · [原文 `pstack/skills/principle-foundational-thinking/SKILL.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/principle-foundational-thinking/SKILL.md) · 源码版本 `37d9c327ff9d`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -11,19 +11,11 @@ description: 写逻辑前使用：选择核心类型与数据结构，安排基�
 disable-model-invocation: true
 ```
 
-**结构决策**保留未来选择空间，**代码决策**维护简单性。
+写逻辑前先确定数据形态。尽早定义核心类型，追踪每种访问模式，选择适合主要访问路径的结构。消除结构上的重复，而非每一行的重复。
 
-**数据结构优先。** 写逻辑前先确定数据形态，尽早定义核心类型，追踪访问模式，选择符合主要路径的结构。
+在并发参与者之间共享状态前，先问另一参与者同时修改会怎样。答案不是“没有影响”时，就隔离。
 
-代码层面消除结构重复，而非消灭每一行相似代码。类型和数据模型应统一，三条相似语句仍比过早抽象好。明确优于巧妙，测试行为和边界，不看行数。
-
-**并发推论。** 共享状态前，问其他执行方同时修改会怎样。答案若不是“无事发生”，就隔离。
-
-**基础结构优先。** 对后续所有阶段都有益的东西先做，例如 CI、lint、测试设施和共享类型。先准备再做功能，先写测试再修复，提交保持小而单一。
-
-每个增量应交付一个完整抽象，或深化已有抽象，不要让新能力变成散落在调用方的特殊协调逻辑。
-
-先减后建：先去掉无用代码，再铺设基础。
+先搭基础。删除死代码后，优先完成能帮助后续所有阶段的工作，例如 CI、测试和共享类型。提交保持小且单一目的。
 
 <!-- navigation -->
 

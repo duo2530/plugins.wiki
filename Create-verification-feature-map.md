@@ -1,7 +1,7 @@
 # Notes 验证映射
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/create-verification-skill/references/feature-map-example/README.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/create-verification-skill/references/feature-map-example/README.md) · 源码版本 `bf0c7cd80abd` · [Issue #13](https://github.com/duo2530/plugins/issues/13)
+> 简体中文译文 · [原文 `pstack/skills/create-verification-skill/references/feature-map-example/README.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/create-verification-skill/references/feature-map-example/README.md) · 源码版本 `37d9c327ff9d` · [Issue #13](https://github.com/duo2530/plugins/issues/13)
 > 文中的操作指令、模型名称和工具要求均译自该版本原文。Wiki 用于阅读；安装或执行技能请使用仓库源文件。
 <!-- /provenance -->
 
@@ -52,6 +52,8 @@
 - [搜索笔记](https://github.com/duo2530/plugins/wiki/Create-verification-search)：覆盖工具栏、键盘和 CLI 搜索，以及匹配、空结果和清空状态。
 
 <!-- navigation -->
+
+[返回所属技能](https://github.com/duo2530/plugins/wiki/Create-verification-skill)
 
 ---
 

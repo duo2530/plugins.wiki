@@ -1,7 +1,7 @@
 # pstack
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/README.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/README.md) · 源码版本 `bf0c7cd80abd` · [Issue #1](https://github.com/duo2530/plugins/issues/1)
+> 简体中文译文 · [原文 `pstack/README.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/README.md) · 源码版本 `37d9c327ff9d` · [Issue #1](https://github.com/duo2530/plugins/issues/1)
 > 文中的操作指令、模型名称和工具要求均译自该版本原文。Wiki 用于阅读；安装或执行技能请使用仓库源文件。
 <!-- /provenance -->
 
@@ -33,9 +33,9 @@ Fork、改进，把它变成你自己的工具。欢迎 PR！
 
 Claude Code 默认关闭第三方市场自动更新，因此 pstack 保持在安装版本。要启用，运行 `/plugin`，打开 **marketplaces** 标签页，选择 `cursor-plugins`，再选 **enable auto-update**。单次手动更新使用 `claude plugin update pstack@cursor-plugins`。
 
-Claude Code 为插件命令和代理加前缀，因此 `/poteto-mode` 对应 `/pstack:poteto-mode`。[Claude Code 适配器](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/docs/harness/claude-code.md) 列出其他 Cursor 名称的映射。在 Claude Code 中，`/pstack:setup-pstack` 把模型选择写入 `~/.claude/rules/pstack-models.md`；需要 Bugbot 或 Automations 等 Cursor 专属功能的步骤会跳过，并附一行说明。
+Claude Code 为插件命令和代理加前缀，因此 `/poteto-mode` 对应 `/pstack:poteto-mode`。[Claude Code 适配器](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/docs/harness/claude-code.md) 列出其他 Cursor 名称的映射。在 Claude Code 中，`/pstack:setup-pstack` 把模型选择写入 `~/.claude/rules/pstack-models.md`；需要 Bugbot 或 Automations 等 Cursor 专属功能的步骤会跳过，并附一行说明。
 
-Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack) 中生成的 pstack 副本，包含本 README 和指南。修改 pstack 后，从仓库根目录运行 `node scripts/generate-pstack-harness-trees.mjs` 并提交结果。生成副本未同步时，CI 会失败。
+Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/duo2530/plugins/tree/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/harness/pstack) 中生成的 pstack 副本，包含本 README 和指南。修改 pstack 后，从仓库根目录运行 `node scripts/generate-pstack-harness-trees.mjs` 并提交结果。生成副本未同步时，CI 会失败。
 
 ## 开始使用
 
@@ -44,9 +44,9 @@ Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/c
 1. 运行 [`/setup-pstack`](https://github.com/duo2530/plugins/wiki/Setup-pstack)，选择推理预算和模型。
 2. 处理需要严谨性的任务时，使用 [`/poteto-mode`](https://github.com/duo2530/plugins/wiki/Poteto-mode)。
 
-初次使用可阅读 [pstack 指南](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/docs/guide/README.md)，从设置、提示词、验证到通宵执行，完成第一个真实任务。遇到困难或不确定技能选择时，询问 [`/poteto-help`](https://github.com/duo2530/plugins/wiki/Poteto-help)。
+初次使用可阅读 [pstack 指南](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/docs/guide/README.md)，从设置、提示词、验证到通宵执行，完成第一个真实任务。遇到困难或不确定技能选择时，询问 [`/poteto-help`](https://github.com/duo2530/plugins/wiki/Poteto-help)。
 
-其他技能按场景使用，模式技能会按需调用。默认按模型优势分工：功能、重构、缺陷修复、性能和持续指标优化等代码任务，以及文字写作和判断交给 Opus 5.5；最困难的变更交给 Fable 5.2。默认评审组合是 Fable 5.2、Opus 5.5 与 Gemini 4 Carbon。可通过 [`/setup-pstack`](https://github.com/duo2530/plugins/wiki/Setup-pstack) 调整。
+其他技能按场景使用，模式技能会按需调用。默认情况下，功能、重构、缺陷修复、性能和持续指标优化等代码委派任务，以及文字和判断，都交给 xhigh 级别的 Opus 5.5。任何角色都不得超过 xhigh。评审组合之外，只有你指定 Fable 5.2，或同一任务说明的两次 Opus 5.5 运行都失败后，才使用它。默认评审组合是 Fable 5.2、Opus 5.5 与 Gemini 4 Neon。可通过 [`/setup-pstack`](https://github.com/duo2530/plugins/wiki/Setup-pstack) 调整。
 
 ## 用法
 
@@ -56,7 +56,7 @@ Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/c
 
 ### 直接使用 `/poteto-mode`
 
-这是主要入口。我需要代理进行严谨工程工作时就会使用它。它提供二十三套操作流程：
+这是主要入口。我需要代理进行严谨工程工作时就会使用它。它提供二十二套操作流程：
 
 ```text
 /poteto-mode 这个 PR 有个隐蔽缺陷：即使空闲，滚动位置也每 750ms 漂移一次。先复现，再修复并验证。
@@ -67,7 +67,7 @@ Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/c
 ```
 
 <details>
-<summary>二十三套操作流程</summary>
+<summary>二十二套操作流程</summary>
 
 | 流程 | 使用场景 |
 |---|---|
@@ -86,7 +86,6 @@ Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/c
 | [跟进合并（babysit）](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-babysit) | 处理冲突、审阅讨论、CI，使单个或一组依赖 PR 达到可合并状态。 |
 | [交付（shipping）](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-shipping) | 独立验证检查通过的一组依赖 PR，再自底向上合并连续已验证的部分；默认通过 GitHub，可用时通过 Origin。 |
 | [自主执行（autonomous run）](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-autonomous-run) | 持续推进长任务，直到完成。 |
-| [协调（orchestrate）](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-orchestrate) | 把跨多天、含许多依赖 PR 和大量子代理的持续项目交给一个协调聊天。 |
 | [全自动（autopilot-full）](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-autopilot-full) | 每个独立 PR 一个负责人，推进到合并。并行代理验证每个代码就绪的分支头，后续修改补丁时重新检查。 |
 | [自动构建依赖 PR（autopilot-stack）](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-autopilot-stack) | 类似 autopilot-full，但不合并。构建并验证 PR，供操作者审阅和合并；只有存在代码依赖时才堆叠 PR。 |
 | [接续会话（session pickup）](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-session-pickup) | 恢复或接管前一个代理尚未完成的工作。 |
@@ -99,7 +98,7 @@ Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/c
 
 调用后，它会：
 
-1. 匹配[操作流程](https://github.com/cursor/plugins/tree/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/poteto-mode/playbooks)，创建待办列表，将流程步骤逐字复制为开头的待办项。
+1. 匹配[操作流程](https://github.com/duo2530/plugins/tree/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/poteto-mode/playbooks)，创建待办列表，将流程步骤逐字复制为开头的待办项。
 2. 执行步骤时分流到其他技能。
 3. 以使用者和维护者的视角回复，去除 AI 套话。
 
@@ -130,6 +129,7 @@ Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/c
 | [`/poteto-help`](https://github.com/duo2530/plugins/wiki/Poteto-help) | 刚开始使用，或不知道选哪种技能、流程、原则。了解目标后回答相应问题，并给出可输入的提示词。仅在明确输入 `/poteto-help` 时运行。 |
 | [`/in-your-own-words`](https://github.com/duo2530/plugins/wiki/In-your-own-words) | 希望代理动手前复述目标和问题。仅在明确输入该命令时运行。 |
 | [`/sharpen`](https://github.com/duo2530/plugins/wiki/Sharpen) | 发送前深化提示词，补充专业人士会考虑的原始材料、方法、工具和外部验证。返回改写提示词，要求代理先做原型来确定实验能解决的选择，把产品和偏好选择留给你，不执行任务。仅明确输入 `/sharpen` 时运行。 |
+| [`/reframe`](https://github.com/duo2530/plugins/wiki/Reframe) | 无法准确说清正在构建什么时，从你的文件和原话入手。如果可能对应多个问题，先列出两三个候选及区分迹象，再选最可能的。给出 8 至 12 个按构建影响排序的专业术语，每个术语对应你的描述，并提供已核实链接的真实项目。借用两三个相邻领域的词汇，说明类比失效处，再重写描述。仅明确输入 `/reframe` 时运行。 |
 | [`/how`](https://github.com/duo2530/plugins/wiki/how%E2%80%90SKILL.md) | 逐步了解子系统如何运行。 |
 | [`/why`](https://github.com/duo2530/plugins/wiki/Why) | 了解为何这样构建。从历史记录作答，而不是从代码推测：阅读引入目标的提交与 PR 讨论及后续各次变更，线索不足再查其他来源。引用作者的表述，标明自己的推断，并说明记录没有回答什么。 |
 | [`/recall`](https://github.com/duo2530/plugins/wiki/Recall) | 开始或恢复任务前，从个人聊天和共享记录重建某主题近期上下文，返回当前状态简报。 |
@@ -145,6 +145,7 @@ Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/c
 | [`/setup-pstack`](https://github.com/duo2530/plugins/wiki/Setup-pstack) | 选择各角色模型，自动检测可用模型并写配置规则。 |
 | [`/reflect`](https://github.com/duo2530/plugins/wiki/Reflect) | 长任务完成后，将有效做法沉淀为技能修改。 |
 | [`/correct`](https://github.com/duo2530/plugins/wiki/Correct) | 代理反复犯同类错误。从历史提取错误类别，按架构、类型、lint 与 CI、测试、文档的优先级，在最高有效层修正，并维护规则与强制机制对应表。 |
+| [`/no-prose`](https://github.com/duo2530/plugins/wiki/No-prose) | 清点面向代理的文档、规则和技能，将可执行主张转换为代码、类型、lint 或测试，删除无用文字，再通过盲法消融删去未证明有价值的剩余文字。 |
 | [`/teach`](https://github.com/duo2530/plugins/wiki/Teach) | 真正理解改动或子系统，调用 how 与 why，用一系列逐步增加内容的图讲解。 |
 | [`/tdd`](https://github.com/duo2530/plugins/wiki/TDD) | 缺陷有低成本本地测试路径，先写失败测试，再修复。 |
 | [`/benchmark-checklist`](https://github.com/duo2530/plugins/wiki/Benchmark-checklist) | 做过基准或测得加速、回退后，在报告和行动前检查瓶颈、调优、错误、重复运行和端到端意义。 |
@@ -156,7 +157,7 @@ Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/c
 | [`/maintain-verification-skill`](https://github.com/duo2530/plugins/wiki/Maintain-verification-skill) | 功能映射已与应用偏离时，先一轮源码检查，再一次实际运行，最多产出一个包含经验证修正的 PR。 |
 | [`/create-formal-verification-skill`](https://github.com/duo2530/plugins/wiki/Create-formal-verification-skill) | 测试覆盖不到会破坏竞态、重试、状态机、解析器或不安全代码的情况时，用合适工具验证一个性质，并生成项目内技能，在后续改动中重新检查。 |
 | [`/maintain-formal-verification-skill`](https://github.com/duo2530/plugins/wiki/Maintain-formal-verification-skill) | 已覆盖代码发生变化时，更新模型、测试环境或性质，重新运行，并区分失败来自验证过时还是代码缺陷。 |
-| [`/statechart`](https://github.com/duo2530/plugins/wiki/Statechart) | 需要让行为负责人直接看懂时，检查 TLA+ 模型，绘制用户视角 Mermaid 状态图，标记违反规则的状态及其最短路径。 |
+| [`/statechart`](https://github.com/duo2530/plugins/wiki/Statechart) | 行为或证明的负责人需要直观看图时，检查 TLA+ 模型或 Lean 4 证明，绘制 Mermaid，标出规则违反或未证明缺口，并给出到各处的最短路径。 |
 | [`/unslop`](https://github.com/duo2530/plugins/wiki/Unslop) | 清理文字中的 AI 写作痕迹。 |
 | [`/bro`](https://github.com/duo2530/plugins/wiki/Bro) | 用不含术语的日常语言重述上一条消息。 |
 | [`/technical-writing`](https://github.com/duo2530/plugins/wiki/Technical-writing) | 为文档、RFC、README、PR 描述和提交信息应用 Diátaxis、Google 开发者风格、STE、Global English 分层标准。 |
@@ -190,6 +191,7 @@ Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/c
 去除套话：能用 unslop 精简新增内容吗？
 复盘：/reflect 这次太久了，记录经验，下次别重复。
 纠正：/correct
+删减代理文档：/no-prose
 决策记录：/show-me-your-work 留下我回来可以审阅的决策记录。
 个性化：/automate-me
 帮助：/poteto-help 审阅这个分支该用哪个技能？
@@ -201,11 +203,11 @@ Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/c
 
 [`/poteto-mode`](https://github.com/duo2530/plugins/wiki/Poteto-mode) 在接收它的聊天内运行。该聊天负责流程、待办和所有子代理启动。
 
-pstack 提供 [`subagent_type: "poteto-agent"`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/agents/poteto-agent.md)，作为执行期间委派代理的包装。它动手前会完整读取 `poteto-mode`，包括内联原则索引。用 `generalPurpose` 替代会跳过读取并偏离要求。不要另启 `poteto-agent` 执行整个流程本身。
+pstack 提供 [`subagent_type: "poteto-agent"`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/agents/poteto-agent.md)，作为执行期间委派代理的包装。它动手前会完整读取 `poteto-mode`，包括内联原则索引。用 `generalPurpose` 替代会跳过读取并偏离要求。不要另启 `poteto-agent` 执行整个流程本身。
 
-[`/poteto-mode`](https://github.com/duo2530/plugins/wiki/Poteto-mode) 与 [`subagent_type: "poteto-agent"`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/agents/poteto-agent.md) 使用同一个包装。
+[`/poteto-mode`](https://github.com/duo2530/plugins/wiki/Poteto-mode) 与 [`subagent_type: "poteto-agent"`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/agents/poteto-agent.md) 使用同一个包装。
 
-另有 [Comment Sicko](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/agents/comment-sicko.md)，只读审阅代码注释，通过 `subagent_type: "comment-sicko"` 使用。通常经 [`/no-comments`](https://github.com/duo2530/plugins/wiki/No-comments) 调用，而非直接调用。
+另有 [Comment Sicko](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/agents/comment-sicko.md)，只读审阅代码注释，通过 `subagent_type: "comment-sicko"` 使用。通常经 [`/no-comments`](https://github.com/duo2530/plugins/wiki/No-comments) 调用，而非直接调用。
 
 ## 原则
 
@@ -269,9 +271,9 @@ Cursor 已有优秀的 Plan 模式，适合搭配 pstack。但我个人不相信
 
 ## 自动化
 
-pstack 提供默认未启用的 [benny 自动化包](https://github.com/cursor/plugins/tree/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/automations/benny)。Benny 分流 Slack 问题报告，再用真实 UI 证据复现和修复确认的缺陷。其文件未注册为斜杠技能。
+pstack 提供默认未启用的 [benny 自动化包](https://github.com/duo2530/plugins/tree/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/automations/benny)。Benny 分流 Slack 问题报告，再用真实 UI 证据复现和修复确认的缺陷。其文件未注册为斜杠技能。
 
-配置时，让 Cursor 阅读 [`FOR_AGENTS.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/automations/benny/FOR_AGENTS.md)。设置会把包复制到目标仓库 `.cursor/automations/benny/`，在那里启用 pstack 共享技能，并将用户配置保留在包外。Benny 运行于 Cursor Automations，因此仅支持 Cursor。
+配置时，让 Cursor 阅读 [`FOR_AGENTS.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/automations/benny/FOR_AGENTS.md)。设置会把包复制到目标仓库 `.cursor/automations/benny/`，在那里启用 pstack 共享技能，并将用户配置保留在包外。Benny 运行于 Cursor Automations，因此仅支持 Cursor。
 
 ## 许可证
 

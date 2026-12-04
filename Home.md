@@ -1,8 +1,8 @@
 # pstack 中文文档
 
-本 Wiki 收录 `pstack/` 下全部 **61 个技能**、**42 份配套 Markdown 文档**，以及 pstack README，共 **104 份当前源文档**的简体中文译文。
+本 Wiki 收录 `pstack/` 下全部 **63 个技能**、**35 份配套 Markdown 文档**，以及 pstack README，共 **99 份当前源文档**的简体中文译文。
 
-对应源码版本 `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7`，于 2026-11-16 核对。覆盖常规技能、24 个原则技能和 Benny 自动化中的 3 个操作技能，包含操作流程、提示词和参考材料。脚本、测试语料及生成的适配副本不重复翻译。
+对应源码版本 `37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98`，于 2026-12-04 核对。覆盖常规技能、24 个原则技能和 Benny 自动化中的 3 个操作技能，包含操作流程、提示词和参考材料。脚本、测试语料及生成的适配副本不重复翻译。
 
 每页注明原文路径和版本。命令、参数、配置键、代码示例及代码块内注释保留原文；自然语言示例提示词译为中文。指令与模型名称均来自此版本，阅读译文不等于当前环境具备相应工具。未收录的普通指南和脚本链接指向固定版本源码。
 
@@ -35,6 +35,8 @@
 | `maintain-formal-verification-skill` | [维护形式化验证技能](https://github.com/duo2530/plugins/wiki/Maintain-formal-verification-skill) |
 | `maintain-verification-skill` | [维护验证技能](https://github.com/duo2530/plugins/wiki/Maintain-verification-skill) |
 | `make-bot-ui` | [创建机器人 UI](https://github.com/duo2530/plugins/wiki/Make-bot-ui) |
+| `no-prose` | [审查并删减代理文档](https://github.com/duo2530/plugins/wiki/No-prose) |
+| `reframe` | [用专业术语重新描述目标](https://github.com/duo2530/plugins/wiki/Reframe) |
 | `no-comments` | [No comments：审查并去除注释](https://github.com/duo2530/plugins/wiki/No-comments) |
 | `poteto-help` | [Poteto 帮助](https://github.com/duo2530/plugins/wiki/Poteto-help) |
 | `poteto-mode` | [Poteto 模式](https://github.com/duo2530/plugins/wiki/Poteto-mode) |
@@ -105,12 +107,6 @@
 
 - [references/routing.example.md](https://github.com/duo2530/plugins/wiki/Benny-triage-issue-reports-references-routing.example)
 
-### architect
-
-- [references/design-red-flags.md](https://github.com/duo2530/plugins/wiki/Architect-references-design-red-flags)
-- [references/rationale-template.md](https://github.com/duo2530/plugins/wiki/Architect-references-rationale-template)
-- [references/runner-prompt.md](https://github.com/duo2530/plugins/wiki/Architect-references-runner-prompt)
-
 ### create-verification-skill
 
 - [references/feature-map-example/README.md](https://github.com/duo2530/plugins/wiki/Create-verification-feature-map)
@@ -124,6 +120,8 @@
 
 ### poteto-mode
 
+- [worker.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-worker)
+
 - [playbooks/authoring-a-skill.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-authoring-a-skill)
 - [playbooks/autonomous-run.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-autonomous-run)
 - [playbooks/autopilot-full.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-autopilot-full)
@@ -136,7 +134,6 @@
 - [playbooks/investigation.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-investigation)
 - [playbooks/multi-phase-plan.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-multi-phase-plan)
 - [playbooks/opening-a-pr.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-opening-a-pr)
-- [playbooks/orchestrate.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-orchestrate)
 - [playbooks/pause-safely.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-pause-safely)
 - [playbooks/perf-issue.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-perf-issue)
 - [playbooks/prototype.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-prototype)
@@ -149,13 +146,6 @@
 - [playbooks/worktree-cleanup.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-worktree-cleanup)
 - [references/bugbot-triage.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-references-bugbot-triage)
 
-### reflect
-
-- [references/divergent-reviewer.md](https://github.com/duo2530/plugins/wiki/Reflect-references-divergent-reviewer)
-- [references/judgment-reviewer.md](https://github.com/duo2530/plugins/wiki/Reflect-references-judgment-reviewer)
-- [references/synthesizer.md](https://github.com/duo2530/plugins/wiki/Reflect-references-synthesizer)
-- [references/tooling-reviewer.md](https://github.com/duo2530/plugins/wiki/Reflect-references-tooling-reviewer)
-
 ### statechart
 
 - [references/render.md](https://github.com/duo2530/plugins/wiki/Statechart-render)
@@ -166,7 +156,7 @@
 
 ## 历史参考文档
 
-本次上游将 `how`、`why` 简化为单文件技能，并删除以下 14 份参考文档。旧页面保留固定历史版本，不计入当前覆盖数量。
+2026-11-16 上游将 `how`、`why` 简化为单文件技能，并删除以下 14 份参考文档。旧页面保留固定历史版本，不计入当前覆盖数量。
 
 - [how/references/explainer-prompt.md](https://github.com/duo2530/plugins/wiki/how%E2%80%90references%E2%80%90explainer%E2%80%90prompt.md)
 - [how/references/explorer-prompt.md](https://github.com/duo2530/plugins/wiki/how%E2%80%90references%E2%80%90explorer%E2%80%90prompt.md)
@@ -182,6 +172,19 @@
 - [why/references/sources/sentry.md](https://github.com/duo2530/plugins/wiki/Why-sentry)
 - [why/references/sources/slack.md](https://github.com/duo2530/plugins/wiki/Why-slack)
 - [why/references/synthesizer-prompt.md](https://github.com/duo2530/plugins/wiki/Why-synthesizer-prompt)
+
+### 2026-12-04 归档
+
+本次上游删除 Architect 的 3 份参考文档、Reflect 的 4 份参考文档和 Orchestrate 流程，共 8 份。以下页面保留原固定版本，不计入当前覆盖数量。
+
+- [architect/references/design-red-flags.md](https://github.com/duo2530/plugins/wiki/Architect-references-design-red-flags)
+- [architect/references/rationale-template.md](https://github.com/duo2530/plugins/wiki/Architect-references-rationale-template)
+- [architect/references/runner-prompt.md](https://github.com/duo2530/plugins/wiki/Architect-references-runner-prompt)
+- [poteto-mode/playbooks/orchestrate.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-orchestrate)
+- [reflect/references/divergent-reviewer.md](https://github.com/duo2530/plugins/wiki/Reflect-references-divergent-reviewer)
+- [reflect/references/judgment-reviewer.md](https://github.com/duo2530/plugins/wiki/Reflect-references-judgment-reviewer)
+- [reflect/references/synthesizer.md](https://github.com/duo2530/plugins/wiki/Reflect-references-synthesizer)
+- [reflect/references/tooling-reviewer.md](https://github.com/duo2530/plugins/wiki/Reflect-references-tooling-reviewer)
 
 ## 原翻译 Issue 对照
 
@@ -200,6 +203,10 @@
 | [#12](https://github.com/duo2530/plugins/issues/12) | [Unslop](https://github.com/duo2530/plugins/wiki/Unslop) |
 | [#13](https://github.com/duo2530/plugins/issues/13) | [Create-verification-skill](https://github.com/duo2530/plugins/wiki/Create-verification-skill) |
 
+## 本次同步
+
+基准 `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7` → 当前 `37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98`。新增 3 份译文，修订 50 份源文档对应内容，沿用 46 份未变更译文，本次归档 8 份，累计保留 22 份历史译文。
+
 ## 维护
 
-更新时对照每页固定版本，核对源文件变化、配套资料和链接，再更新版本标注。第一人称观点属于原作者。原项目采用 MIT 许可证，见 [原项目说明](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/README.md#license)。
+更新时对照每页固定版本，核对源文件变化、配套资料和链接，再更新版本标注。第一人称观点属于原作者。原项目采用 MIT 许可证，见 [原项目说明](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/README.md#license)。

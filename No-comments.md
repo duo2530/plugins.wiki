@@ -1,7 +1,7 @@
 # No comments：审查并去除注释
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/no-comments/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/no-comments/SKILL.md) · 源码版本 `bf0c7cd80abd`
+> 简体中文译文 · [原文 `pstack/skills/no-comments/SKILL.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/no-comments/SKILL.md) · 源码版本 `37d9c327ff9d`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -19,7 +19,7 @@ disable-model-invocation: true
 
 ## 步骤
 
-1. 通过 `Task` 启动 `subagent_type: "comment-sicko"`，传范围，按 **poteto-mode** 选择推理与速度，不重复它的规则。
+1. 通过 `Task` 启动 `subagent_type: "comment-sicko"`，传范围，按 **poteto-mode** 选择推理级别，不重复它的规则。
 2. 检查报告和差异。拒绝产品代码修改、越界、删除受例外保护的注释、错误 `MUST KILL` 理由，以及把有意保留代码本身视为罪证的标记。指出本仓库代码意外行为、要求改结构的标记仍应处理，不恢复对应注释。只有证明涉及无法改变的外部事实才允许保留。审查遗漏的范围内 lint、TypeScript 抑制注释；涉及正确性或安全的抑制仍属 `MUST KILL`。恢复删除必须有精确例外和范围内证据。证据薄弱的 `IMPORTANT`、`do not remove` 删除或保留，先追踪对应符号，或对它运行 `/why`。删除理由有歧义，不恢复；保留理由被否定或仍有歧义，删除。报告被拒绝时回退，明确原因并重跑一次；第二次仍拒绝，报告未结并让 `/no-comments` 失败。
 3. 接受的简单问题直接删除无效路径、参数，或使用真实 API。需要结构设计时，对接受问题集及周边代码运行一次 `/architect`，停在草图，留第 4 步实现。
 4. 范围内实施最小根因修复，移除所有指出的绕过。根因越界时，只交付范围内最小修复，其余报告未结。**principle-fix-root-causes** 和 **principle-redesign-from-first-principles** 只指导意图，不授权扩范围，不修范围外实例，不添加症状保护。

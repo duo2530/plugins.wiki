@@ -1,7 +1,7 @@
 # 编写或修改技能
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/poteto-mode/playbooks/authoring-a-skill.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md) · 源码版本 `bf0c7cd80abd`
+> 简体中文译文 · [原文 `pstack/skills/poteto-mode/playbooks/authoring-a-skill.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/poteto-mode/playbooks/authoring-a-skill.md) · 源码版本 `37d9c327ff9d`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 

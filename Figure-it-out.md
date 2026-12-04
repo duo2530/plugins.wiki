@@ -1,7 +1,7 @@
 # Figure it out：设计适合任务的流程
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/figure-it-out/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/figure-it-out/SKILL.md) · 源码版本 `bf0c7cd80abd`
+> 简体中文译文 · [原文 `pstack/skills/figure-it-out/SKILL.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/figure-it-out/SKILL.md) · 源码版本 `37d9c327ff9d`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -33,7 +33,7 @@ disable-model-invocation: true
 
 - 工作前先建验证工具，从修改前状态捕获基线，比较原值与新值。
 - 难以回头的设计决策运行 **architect**，它会调用 **arena**。结构已明确的机械工作跳过；对已定设计重复竞赛属于过度工程，参见 **laziness-protocol**。
-- 决定并行范围，只在相互独立的边界处分发，每方独立工作树或分支，参见 **separate-before-serializing-shared-state**。不要过度分发，按 **poteto-mode** 选择推理级别和速度。
+- 决定并行范围，只在相互独立的边界处分发，每方独立工作树或分支，参见 **separate-before-serializing-shared-state**。不要过度分发，按 **poteto-mode** 选择推理级别。
 - 写下阶段列表，供用户审阅。
 
 随后实际执行，把具体步骤插到阶段 C 和 D 之间。每步遵守 C 的循环，并在完成时按 D 追加记录，不把全部日志留到最后。

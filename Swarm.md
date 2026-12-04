@@ -1,7 +1,7 @@
 # Swarm：并行执行与汇总
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/swarm/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/swarm/SKILL.md) · 源码版本 `bf0c7cd80abd` · [Issue #9](https://github.com/duo2530/plugins/issues/9)
+> 简体中文译文 · [原文 `pstack/skills/swarm/SKILL.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/swarm/SKILL.md) · 源码版本 `37d9c327ff9d` · [Issue #9](https://github.com/duo2530/plugins/issues/9)
 > 文中的操作指令、模型名称和工具要求均译自该版本原文。Wiki 用于阅读；安装或执行技能请使用仓库源文件。
 <!-- /provenance -->
 
@@ -25,7 +25,7 @@ disable-model-invocation: true
 
 1. 说明完成条件，以及这组代理必须返回的产物或报告。
 2. 选择组织方式：划分任务片段；让 N 个代理按同一任务说明竞赛；或混合使用。采用竞赛或混合方式时，启动前声明选择规则：`first pass`（第一个通过者）、`rank all`（全部排序）或 `best-of`（择优组合）。
-3. 从 `~/.cursor/rules/pstack-models.mdc` 的 `swarm workers` 行选择模型。规则文件或该行缺失时，使用 `claude-opus-5-5-high-fast`。值为 `auto` 或 `inherit-parent` 时，省略 `model`，让代理使用父模型。如果 Task 工具拒绝某个模型标识，使用默认值并说明；默认值也被拒绝时，从错误消息中选择同系列最接近的有效标识。进行模型竞赛时，事先指出每个竞赛分支的模型。按 **poteto-mode** 的 Subagents 部分，为每个任务选择推理级别和快速或标准速度。
+3. 从 `~/.cursor/rules/pstack-models.mdc` 的 `swarm workers` 行选择模型。规则文件或该行缺失时，使用 `claude-opus-5-5-high-fast`。值为 `auto` 或 `inherit-parent` 时，省略 `model`，让代理使用父模型。如果 Task 工具拒绝某个模型标识，使用默认值并说明；默认值也被拒绝时，从错误消息中选择同系列最接近的有效标识。进行模型竞赛时，事先指出每个竞赛分支的模型。按 **poteto-mode** 的 Subagents 部分，为每个任务选择推理级别。
 4. 需要写入时，为每个代理分配独立可写输出。验证或测量提交时，任务说明中必须包含精确 SHA；测量任务还必须说明方法，包括样本数、单个样本的含义和测量顺序。代理须在结果中记录 SHA 和方法。
 
 ## 阶段 B：并行分发

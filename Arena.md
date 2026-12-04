@@ -1,7 +1,7 @@
 # Arena：并行方案竞赛
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/arena/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/arena/SKILL.md) · 源码版本 `bf0c7cd80abd`
+> 简体中文译文 · [原文 `pstack/skills/arena/SKILL.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/arena/SKILL.md) · 源码版本 `37d9c327ff9d`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -19,7 +19,7 @@ disable-model-invocation: true
 
 1. 明确每个候选要产出什么。
 2. 制定 3–6 项针对当前任务、具体可评分的成功标准。标准供阶段 D 选择使用，候选只看任务。
-3. 选择候选模型。读取 `~/.cursor/rules/pstack-models.mdc` 的 `arena runners`；规则或该行缺失时，默认分别启动一个 `claude-fable-5-2-high`、`claude-opus-5-5-high-fast` 和 `gemini-4-carbon-high`。`auto` 或 `inherit-parent` 表示父模型，省略 `model`。Task 拒绝配置项时，用其系列默认值并说明。系列按前缀划分，最长匹配优先：`claude-fable-*`、`claude-*`、`gemini-*`。比较前去掉开头的 `cursor-`。其他标识的系列取第一个连字符前的文本。系列默认值就是上述默认列表中的对应项。系列没有默认值，或默认值被拒绝时，从错误消息选择同系列最接近的有效标识；没有就取消该席位并说明。取消后不足两个候选时，补到两个；但配置本来只有一项时，保留一个。新增候选使用剩余候选的模型；没有剩余模型则省略 `model` 使用父模型，并说明。多设计方向可增加候选；工作主要受生成量限制而非判断质量影响时，可重复使用同一模型 N 次。按 **poteto-mode** 的 Subagents 部分选择推理级别及快速或标准速度。
+3. 从 `~/.cursor/rules/pstack-models.mdc` 的 `arena runners` 行选择候选，默认是 `claude-fable-5-2-high`、`claude-opus-5-5-high-fast`、`gemini-4-neon-xhigh`。`auto`、`inherit-parent` 表示父模型，省略 `model` 并启动 `generalPurpose`。Task 拒绝标识时，使用同系列最近的有效标识，或取消席位，至少保留两个候选，并说明。系列按前缀划分，最长匹配优先：`claude-fable-*`、`claude-*`、`gemini-*`；比较前去掉前导 `cursor-`。其他标识取第一个连字符前的文本作为系列。多个设计方向可增加候选；主要受生成量限制而非判断质量影响时，可重复同一模型。按 **poteto-mode** 的 Subagents 部分选择各子代理的推理级别。
 
 4. 按 **separate-before-serializing-shared-state**，每个候选使用独立输出位置，优先 Git 工作树，否则用 `/tmp/arena-<slug>/candidate-<n>/`。
 
@@ -31,11 +31,7 @@ disable-model-invocation: true
 
 ## 阶段 C：交叉评审
 
-全部候选完成后，从规则的 `arena cross-judge pool` 选择一个模型；缺失时从 `claude-fable-5-2-high`、`claude-opus-5-5-high-fast`、`gemini-4-carbon-high` 选择。启动一个只读评审代理，其厂商不得与父模型相同。厂商按阶段 A 第 3 步的模型系列划分，但 `claude-fable-*` 和 `claude-*` 属于同一厂商。按池顺序只尝试不同厂商项；`auto`、`inherit-parent` 表示父模型，永不参与评审。默认池下，Claude 父模型用 `gemini-4-carbon-high`；其他厂商父模型先用 `claude-fable-5-2-high`，再用 `claude-opus-5-5-high-fast`。
-
-Task 拒绝一项时，从错误消息选择同模型最接近推理级别或速度的有效标识；没有则试下一项。配置池的不同厂商项都不可用时，按同样方式试默认池。仍不可用就跳过评审，在阶段 D 自行选择并说明。不知道父模型时，按池顺序试真实标识，并说明未执行厂商检查。
-
-评审代理按路径标签读取候选与评分标准，逐项打分，推荐基础方案并说明理由。它与阶段 D 的自主阅读并行，不能在候选仍写入时启动。
+全部阶段 B 候选完成后，从 `~/.cursor/rules/pstack-models.mdc` 的 `arena cross-judge pool` 行启动一个只读评审，默认池为 `claude-opus-5-5-high-fast`、`gemini-4-neon-xhigh`。评审厂商绝不与父模型相同，Fable 在此检查中算作 Claude，因此使用第一个不同厂商项。`auto`、`inherit-parent` 表示父模型。不知道父模型时，使用第一个真实标识，并说明未执行厂商检查。Task 拒绝标识时，尝试同系列最近的有效标识，再尝试下一个符合条件的项，或跳过评审，并说明。你进行阶段 D 阅读时，评审按路径标签逐项对照评分标准给每个候选打分，并推荐基础方案。
 
 ## 阶段 D：选择基础方案
 

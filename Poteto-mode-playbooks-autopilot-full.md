@@ -1,7 +1,7 @@
 # Autopilot-full：全自动执行
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/poteto-mode/playbooks/autopilot-full.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/poteto-mode/playbooks/autopilot-full.md) · 源码版本 `bf0c7cd80abd`
+> 简体中文译文 · [原文 `pstack/skills/poteto-mode/playbooks/autopilot-full.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/poteto-mode/playbooks/autopilot-full.md) · 源码版本 `37d9c327ff9d`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -11,6 +11,8 @@
 
 1. **操作者关卡优先。** 授权只覆盖队列项目，操作者保留事项和队列外 PR 停在可合并。要求先说明计划不代表批准执行。
 2. **每 PR 一个负责人，成果可交接。** 整项目统一代码托管操作方式，默认 `gh`；`command -v origin` 成功且 Origin 能解析仓库时，全部用 `origin pr`，否则记录回退。不要求 Graphite（`gt`）。负责人是 Cursor 云代理，构建、按 `playbooks/opening-a-pr.md` 开 PR、真实验证、按 `playbooks/babysit.md` 跟进，直到第 4、5 步放行才合并。
+
+   当 Babysit 流程要求报告变基时，负责人自行变基自己的分支，并以 `git push --force-with-lease` 发布。
 
    早开 PR 让 CI、机器人并行。通过 `cursor-team-kit` 的 `deslop`（`/deslop`）和 `/no-comments` 后才算代码就绪，完整验证针对完成代码。自证前变基当前主干、报告代码就绪 SHA，确保按实际合并基准验证。之后每个新分支头都报告，自证、CI、跟进完成再报告可合并。修复轮次不换基准，除非主干冲突、破坏 CI 或同文件出现已知并发修改，因为变基会重启 CI。代码就绪推送及需重新验证的后续推送前，在已提交分支头运行受影响路径检查。
 

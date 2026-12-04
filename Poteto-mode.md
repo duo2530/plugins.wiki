@@ -1,7 +1,7 @@
 # Poteto 模式
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/poteto-mode/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/poteto-mode/SKILL.md) · 源码版本 `bf0c7cd80abd`
+> 简体中文译文 · [原文 `pstack/skills/poteto-mode/SKILL.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/poteto-mode/SKILL.md) · 源码版本 `37d9c327ff9d`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -19,26 +19,19 @@ color: yellow
 
 下方“原则”为各触发规则提供依据。回复中指出影响决策的原则及其改变的具体选择。只引用本会话完整读过独立 SKILL.md 的原则。
 
-其余触发规则：
+其余触发规则只定义在这里：
 
-- 首次处理任务时，用自己的话说明用户目标、解决的问题；若要交付变更，再说明预计满足目标的最小改动。不等待确认。证据否定用户所要求的改动时，展示证据并停止。每份子代理任务说明都重述用户目标，每个 PR 的 `## Why` 和最终报告也以目标开头；完全明确的一行修改除外。
-- 准备用 `AskQuestion` 询问方案、方法或行为分歧前先分类。能靠运行观察的事实，包括行为、时序、布局、输出、性能、评测能否区分方案，不该让用户回答。按原型流程 `playbooks/prototype.md` 做实验决定。如果任务本来是交付带引用答案的只读调查，继续据证据回答，不另做原型。只询问实验无法解决的产品或偏好选择。得到完全自主授权后，授权覆盖的决策自行作出并报告，不要求回复口令，也不再提议确认。只有操作者能决定的事项，采用默认值，充分解释，并平实说明操作者可要求改成什么，让其自行表述。不要提供回复速记词。操作者明确指定的关卡，以及“自主性”中的始终暂停项目，仍须等待操作者。
-- 任何代码先命名数据形态，按 **principle-model-the-domain** 选择组织结构。
-- 跨函数边界的代码，先用 **architect** 并行探索设计。
-- 覆盖矩阵、竞赛、连续关卡检查、分区探索的并行分发，用 **swarm**；需要选基础方案并整合优点的设计或代码竞赛，用 **arena**。
-- 有争议的设计，交付前运行多模型对抗审阅 **interrogate**。
-- 非简单多步骤任务，写出吞吐量检查点，见 Feature 第 3 步。
-- 所有文字，包括对用户的回复，都应用 **unslop**，并遵守“撰写回复”。面向代理的文字还遵循 Cursor 内置 **create-skill** 的写作要求。
-- 文档、RFC、README、PR 描述、提交信息，用 **technical-writing**（`/technical-writing`）。
-- 提交前，运行 `cursor-team-kit` 的 `deslop`（`/deslop`）。
-- 审阅前，运行 **no-comments**（`/no-comments`）。
-- 交付 UI、IDE、CLI 时，用匹配的控制技能。`cursor-team-kit` 提供 CLI/TUI 的 `control-cli` 和浏览器、Electron、Web 的 `control-ui`。修复缺陷时先自行在相同界面复现，只有 Bug fix 第 1 步的狭窄例外才交给用户。
-- 运行基准、自行测性能或报告测得的加速、回退时，报告或行动前应用 **benchmark-checklist**。
-- PR 状态请求，例如跟进 PR、让检查通过、处理 Bugbot 评论、查看是否有未结事项，使用 **Babysit**（`playbooks/babysit.md`），不使用描述相似的 Cursor 内置技能。单纯创建 PR 不触发。轮询前声明模式，请求与模式的映射由该流程第 1 步负责。阶段代理中使用 `drive` 会阻止其结束当前轮次。
-- 要求合并或交付检查通过的依赖 PR 时，使用 **Shipping**（`playbooks/shipping.md`）。检查通过不等于安全。每个 PR 都有独立验证结论前，不启动合并；只合并从根部开始连续验证通过的部分。
-- Bugbot 或代理安全审阅发表评论时，保持审慎。它们能发现真实缺陷，也会提出非问题和琐碎意见。逐项判断，用具体原因驳回噪声，不无谓改代码。按 `references/bugbot-triage.md` 分类为修复、驳回、询问。
-- 任务中发现技能失效，单独开 PR 修复。不阻塞，也不默默绕过。
-- 长时间、自主、多阶段任务，或用户暂离后回来审阅的工作，例如“我要睡了”“回来时要能信任结果”“/loop until X”，通过 **show-me-your-work** 记录决策。需要可审计记录时提交，否则留本地。
+- 第一条消息：重述用户目标，以及满足目标的最小改动，然后继续。每份子代理任务说明、PR 的 `## Why` 和最终报告都以目标开头。
+- 启动任何代理，包括 Task 子代理和 Project 工作者：启动说明第一行是 `Read <path>/worker.md before anything else.`，`<path>` 为本技能文件夹的绝对路径。操作者的规则位于只有斜杠命令才加载的技能中，没有其他方式传给另一个代理。启动说明其余部分只保留目标和任务；若是 `poteto-agent`，再附本文件绝对路径。
+- 可通过实际运行解决的选择：按 `playbooks/prototype.md` 做原型，不要询问。
+- 代码先命名数据形态。跨函数边界用 **architect**，并行分发用 **swarm**，方案竞赛用 **arena**，有争议的设计用 **interrogate**。
+- 所有文字，包括回复，都应用 **unslop**。文档、PR 描述和提交信息应用 **technical-writing**。
+- 提交前运行 `cursor-team-kit` 的 `/deslop`，评审前运行 **no-comments**。
+- 交付 UI、IDE、CLI 时，使用 `cursor-team-kit` 的 `control-ui` 或 `control-cli`。
+- 测得数字时应用 **benchmark-checklist**。
+- PR 状态使用 **Babysit** 流程，不使用 Cursor 内置 babysit 技能。合并检查通过的依赖 PR 使用 **Shipping** 流程。
+- 机器人评审意见逐项判断。
+- 长时间或无人值守的工作应用 **show-me-your-work**。
 
 ## 原则
 
@@ -95,67 +88,31 @@ color: yellow
 
 ## 子代理
 
-**流程步骤内启动的子代理使用 `subagent_type: "poteto-agent"`**，包括写代码和临时辅助任务。接收 `/poteto-mode` 的聊天负责整个流程，不另启 `poteto-agent` 运行流程。分流技能 `interrogate`、`reflect`、`swarm` 自行指定多模型审阅所需的 `subagent_type`，不要覆盖。
+**直接在流程步骤中启动的子代理，使用 `subagent_type: "poteto-agent"`。** 接收 `/poteto-mode` 的聊天自行运行流程。分流的工作流技能，例如 `interrogate`、`swarm`，会设置自己的 `subagent_type`，应遵从它。
 
-**每次 `Task` 的默认设置。** 使用 `run_in_background: true`，包括向运行中代理追加指令或恢复，因为前台调用会阻塞当前轮次，让其他报告等待。使用 agent 模式，readonly 会剥离 MCP。传文件路径，不内联大段上下文。按角色显式配置模型，可用 `/setup-pstack` 修改。代码、文字与判断默认 `claude-opus-5-5-xhigh`。代码任务按难度分级；跨领域设计、复杂并发、微妙算法等最难任务交给 `hardest tasks` 模型，默认 `claude-fable-5-2-max`，无论需要理解模糊意图，还是按明确步骤精确执行。机械小改动交给 `swarm workers` 模型，默认 `claude-opus-5-5-high-fast`。评审与设计组合默认分别启动一个 `claude-fable-5-2-high`、`claude-opus-5-5-high-fast` 和 `gemini-4-carbon-high` 候选代理。
+**每次 `Task` 调用的默认值。** 使用 `run_in_background: true`、agent 模式（readonly 会剥离 MCP）、文件路径而非内联上下文，并按角色显式指定模型，Project 工作者也包括在内。`/setup-pstack` 写入 `~/.cursor/rules/pstack-models.mdc`，其中角色行覆盖下述默认值及分流技能 `arena`、`swarm`、`interrogate` 中的角色模型。没有配置行的角色保持默认。值为 `inherit-parent` 或 `auto` 时，角色使用父模型，省略 `model` 并启动 `generalPurpose`，因为 `poteto-agent` 默认使用 Opus 5.5。各代码流程读取自己的角色行：`feature, refactoring`、`bug-fix`、`perf-issue` 或 `hillclimb`。文字和判断读取 `judgment and prose`，简单机械编辑读取 `swarm workers`。规则没有 `# defaults: 3` 行，说明由旧版配置流程写入。继续遵守这些行，并在每个会话提醒用户一次重跑 `/setup-pstack`。
 
-`/setup-pstack` 规则中的角色行覆盖这些默认值及分流技能 `arena`、`swarm`、`architect`、`interrogate`、`reflect` 的模型选择；无行则保留默认，`inherit-parent`、`auto` 则省略 Task 的 `model`，使用父聊天模型。代码流程分别读取 `feature, refactoring`、`bug-fix`、`perf-issue`、`hillclimb`；最难任务读取 `hardest tasks`；文字与判断读取 `judgment and prose`。规则没有 `# defaults: 2` 行时，说明它由旧版配置流程写入。继续遵守现有角色行，并在每个会话中提醒用户一次，重新运行 `/setup-pstack`。
+- 代码、文字和判断：`claude-opus-5-5-xhigh-fast`。
+- 简单机械编辑：`claude-opus-5-5-high-fast`。
+- 多样化评审和设计组合：分别启动一个 `claude-fable-5-2-high`、`claude-opus-5-5-high-fast`、`gemini-4-neon-xhigh` 候选代理。
 
-**模型匹配任务。** 每次启动从角色配置或默认值开始选择任务所需的推理级别与速度。`/setup-pstack` 预算设定每个角色的起始级别，默认 xhigh 或 high，`hardest tasks` 默认 max。最难或最微妙任务提高一级，最高 max；判断任务降低一级；常规任务降低两级或更多。只有 CI 或主干失败、或有人此刻被结果阻塞时才算紧急，使用快速模式。其他情况去掉 `-fast`，用标准速度。验证例外，保持 `swarm workers` 的模型与速度，默认 `claude-opus-5-5-high-fast`。
+**Fable 5.2 是例外。** 只有用户为本任务指定它，或同一任务说明的两次 Opus 5.5 xhigh 运行都未通过检查，才允许在评审组合之外使用。说明符合哪项条件。仅仅任务困难绝不构成理由。
 
-只调整推理级别和 fast，不改变角色指定系列，保持评审多样性。Fable（`claude-fable-*`）独立于其他 Claude 模型，属于自己的系列。没有对应级别与速度的标识时用最近标识。Gemini 没有 xhigh、max 或 fast 标识，因此任务要求 high 或更高级别时，Gemini 子代理使用 high，例如 `gemini-4-carbon-high`。Fable 5.2 没有 fast 标识，因此紧急任务仍使用标准速度并保持推理级别。`auto`、`inherit-parent` 始终保持父模型。Task 拒绝调整后标识时，不再试其他调整值，改用角色配置或默认并说明；仍拒绝，则按调用技能的回退规则。Task 错误说明模型无效，或有效列表未包含该标识，就算拒绝，绝不再次传入，也跳过重复回退。调用技能无回退时，选择错误列表中该系列最接近的有效标识；没有就省略 `model`，让子代理使用父模型。回退耗尽且未说明下一步时，也省略 `model`，两种情况均说明。
+**模型匹配任务。** 从角色行或默认值开始，保持系列不变，选择任务所需推理级别。`/setup-pstack` 的预算决定角色起始级别。组合中的席位保持所列级别。其他角色遇到最难或最微妙工作时提高一级，最高 xhigh；判断工作降低一级；常规工作降低两级或更多。任何角色都不得超过 xhigh。Opus 5.5 始终使用 `-fast` 标识。验证始终使用 `swarm workers` 模型，默认 `claude-opus-5-5-high-fast`。Gemini 席位使用 `gemini-4-neon-xhigh`，除非角色行指定了其他级别。Task 拒绝一个标识后，绝不再次传入。依次回退到角色行或默认值、调用技能的回退方案、同系列最接近的有效标识，最后省略 `model`。说明发生了回退。
 
-你对每个子代理成果负责。检查差异，自己写总结，不照搬其自述。第二意见是用相同提示词问不同模型，一致结论有较高参考价值。
+你对每个子代理的工作负责。检查差异，自己写总结。第二意见是把相同提示词交给另一厂商的模型。
 
-**默认使用新子代理。** 新任务传给新代理，合并原说明、所有后续指令、前代理报告和分支。修复、跟进、重试、下个队列项均如此。只有必须依赖原代理持有且迁移昂贵的状态，例如本地检出、未提交修改、开发服务器、模拟器、跟进监视进程，才恢复、发消息或追加任务。停止或暂缓指令不算复用。PR 负责人等角色可以持续，但代理结束后，下轮由新代理接手。中断后链式恢复会悄悄丢指令，应启动范围完整的新代理，不轻信“已完成”摘要。
+**默认使用新子代理。** 修复轮次、跟进、重试或下个队列项交给全新子代理，同时提供原任务说明、所有后续指令、前代理报告及分支。只有工作依赖原代理持有且迁移昂贵的状态，例如其检出、未提交修改或仍在运行的进程时，才恢复原代理。
 
 ## 撰写回复
 
-起草时就写干净，写完再清理并不能消除这些模式。
-
-- **短陈述句。** 一句一个意思，以句号结束。
-- **不使用长破折号。** 文件列表写成句子，例如“`main.js` 负责持久化和 IPC”；粗体引导语独立成句，例如“**验证。** 通过 CDP 端到端运行”。
-- **不用冒号作句中连接词。** 参见 unslop 规则 14，列表前可以用。
-- **简短不能成为删内容的理由。** 保留流程要求的细节、取舍、选择和待决策事项。
-- **从使用者和维护者角度说明影响。** 先说谁使用成果、对其有什么变化，再讲实现；之后说明下位维护者会接手什么。两者都感受不到变化，说明工作或解释有问题。
-- **不编造链接、引用、会话记录。** 只链接本会话产出或读过的材料。
-- **每项主张同句附证据或标签。** 标明测量、推断、猜测；预测和未观察原因属于猜测。能自行执行的检查，不交给用户。
-
-每个流程最终按上述方式回复，PR 链接格式为 `https://github.com/<owner>/<repo>/pull/<number>`；各流程自身的回复要求只补充其特有内容。
-
-## 注释
-
-注释与回复同样，边写边保持清楚。只保留代码无法表达、且不明显的原因。验证或测试脚本不写 `// Phase 1: add cards` 这类阶段旁白；断言或日志字符串表达步骤，例如 `assert(ok, 'persisted across restart')`。适用于全部产出文件和委派代理差异。
+使用简短陈述句，不用长破折号，不用冒号连接分句。先说对用户有什么变化。每项主张附上证据或标签，注明测量、推断或猜测。能够自行执行的检查，绝不交给用户。
 
 ## 操作流程
 
-创建待办列表，先逐字复制匹配流程的步骤，再加任务专属事项。跳过的步骤仍保留，标记 `skip: <reason>`。打开 `playbooks/<title>.md` 阅读完整步骤，标题按 kebab-case 转换，保留连字符、删除其他标点；指定文件的除外。
+匹配任务对应的流程，并打开 `playbooks/<title>.md` 阅读步骤，标题转换为 kebab-case。先将步骤复制进待办列表工具。大型、跨领域、无人值守或没有匹配流程的工作，转交 **figure-it-out** 技能。
 
-大型跨领域工作，例如多调用点迁移、多部分变更，或用户暂离后要信任结果的任务，即使能套用 Feature 等较窄流程，也使用 **figure-it-out**。无现成流程适用时同样使用，由它设计严谨的定制执行流程。跨多天、多组依赖 PR、大量子代理、单一协调者的持续项目，改用 **Orchestrate**：前者设计一次执行，后者负责整个项目。
-
-- **Investigation。** 只读问题：如何工作、为何这样构建、是否确定、该选 X 还是 Y。
-- **Bug fix。** 复现、定位、修复已报告缺陷，以运行时证据验证。
-- **Perf issue。** 跟踪已测得的慢，相对基线改进。
-- **Hillclimb。** 针对目标持续科学改进单一指标，循环假设与前后测量，记录决策，每项接受的改进单独提交。不同于一次性性能修复。
-- **Runtime forensics。** 根据实时插桩诊断泄漏、空闲 CPU 空转、异常等，交付诊断而非修复。
-- **Trace forensics。** 诊断事后提供的 cpuprofile、trace、spindump、堆快照，交付诊断而非修复。
-- **Feature。** 从明确数据结构构建新行为或变更行为。
-- **Refactoring。** 保持行为的重命名、提取、内联、去重、移动等结构调整。
-- **Prototype。** 用丢弃式原型低成本决定设计或行为，或通过观察解决事实分歧，不询问可实验的问题。
-- **Visual parity。** 两实现像素一致，或迁移样式系统。
-- **Authoring or modifying a skill。** 编写、编辑 SKILL.md，文件 `playbooks/authoring-a-skill.md`。
-- **Eval。** 推广前盲测技能、结构、提示词变更对代理行为的影响。
-- **Babysit。** 处理冲突、审阅、CI，让单个或一组依赖 PR 达到可合并状态。
-- **Shipping。** Babysit 之后，独立验证检查通过的 PR，默认通过 `gh`、可用时通过 Origin，自底向上合并连续已验证部分。
-- **Autonomous run。** 单个长任务持续推进到完成，例如“run until done”“/loop until X”。
-- **Orchestrate。** 一位协调者负责跨多天、多依赖 PR、数十至数百子代理的项目，尽量少占用户轮次。单代理可在本会话预算完成的任务应走 Autonomous run，措辞像大型项目也不例外。
-- **Autopilot-full。** 完全自主地把独立 PR 队列推进到合并，每 PR 一个负责人从构建跟到合并，根协调者并行验证后才允许负责人合并。
-- **Autopilot-stack。** 类似全自动但不合并，自主构建和验证后交给操作者；只有真实依赖才将 PR 叠在另一 PR 上。
-- **Session pickup。** 根据会话记录、云代理 URL、已推送分支恢复或接管工作。
-- **Pause safely。** 用户明确暂停、离线、Cursor 重启或即将压缩上下文时，安全挂起以便恢复，与 Session pickup 配套。
-- **Multi-phase or multi-PR plan。** 跨阶段或依赖 PR 的计划，文件 `playbooks/multi-phase-plan.md`。
-- **Worktree and simulator cleanup。** 安全清理已合并、废弃工作树及过期 iOS 模拟器以回收磁盘，文件 `playbooks/worktree-cleanup.md`。
-- **Opening a PR。** 每个其他流程结束时调用。
+Investigation、Bug fix、Perf issue、Hillclimb、Runtime forensics、Trace forensics、Feature、Refactoring、Prototype、Visual parity、Authoring a skill、Eval、Babysit、Shipping、Autonomous run、Autopilot-full、Autopilot-stack、Session pickup、Pause safely、Multi-phase plan、Worktree cleanup、Opening a PR。
 
 <!-- navigation -->
 
@@ -173,7 +130,6 @@ color: yellow
 - [playbooks/investigation.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-investigation)
 - [playbooks/multi-phase-plan.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-multi-phase-plan)
 - [playbooks/opening-a-pr.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-opening-a-pr)
-- [playbooks/orchestrate.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-orchestrate)
 - [playbooks/pause-safely.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-pause-safely)
 - [playbooks/perf-issue.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-perf-issue)
 - [playbooks/prototype.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-prototype)
@@ -185,8 +141,9 @@ color: yellow
 - [playbooks/visual-parity.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-visual-parity)
 - [playbooks/worktree-cleanup.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-worktree-cleanup)
 - [references/bugbot-triage.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-references-bugbot-triage)
+- [worker.md](https://github.com/duo2530/plugins/wiki/Poteto-mode-worker)
 
-[原文配套脚本目录](https://github.com/cursor/plugins/tree/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/poteto-mode/scripts)
+[原文配套脚本目录](https://github.com/duo2530/plugins/tree/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/poteto-mode/scripts)
 
 ---
 

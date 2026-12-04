@@ -1,7 +1,7 @@
 # Teach：讲清原理
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/teach/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/teach/SKILL.md) · 源码版本 `bf0c7cd80abd` · [Issue #10](https://github.com/duo2530/plugins/issues/10)
+> 简体中文译文 · [原文 `pstack/skills/teach/SKILL.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/teach/SKILL.md) · 源码版本 `37d9c327ff9d` · [Issue #10](https://github.com/duo2530/plugins/issues/10)
 > 文中的操作指令、模型名称和工具要求均译自该版本原文。Wiki 用于阅读；安装或执行技能请使用仓库源文件。
 <!-- /provenance -->
 

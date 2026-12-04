@@ -1,7 +1,7 @@
 # Automate me：生成个人工作模式
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/automate-me/SKILL.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/automate-me/SKILL.md) · 源码版本 `bf0c7cd80abd`
+> 简体中文译文 · [原文 `pstack/skills/automate-me/SKILL.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/automate-me/SKILL.md) · 源码版本 `37d9c327ff9d`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -25,7 +25,7 @@ disable-model-invocation: true
 
 先定位系统提示指定的当前工作区 `agent-transcripts/`。只用该路径，不跨 `~/.cursor/projects/*/` 读取其他项目私密聊天。
 
-调查近期反复模式，可按最近 2–4 周分为三片并行处理，使各片有足够材料。按 **poteto-mode** 选择推理与速度。各子代理只读父代理提供范围，返回模式与证据引用：
+调查近期反复模式，可按最近 2–4 周分为三片并行处理，使各片有足够材料。按 **poteto-mode** 选择推理级别。各子代理只读父代理提供范围，返回模式与证据引用：
 
 - 回复长度、语气、格式和要求讲简单些的纠正。
 - 子代理、模型、专用流程、并行等委派习惯。

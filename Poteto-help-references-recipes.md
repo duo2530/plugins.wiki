@@ -1,7 +1,7 @@
 # 可复用提示词
 
 <!-- provenance -->
-> 简体中文译文 · [原文 `pstack/skills/poteto-help/references/recipes.md`](https://github.com/cursor/plugins/blob/bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7/pstack/skills/poteto-help/references/recipes.md) · 源码版本 `bf0c7cd80abd`
+> 简体中文译文 · [原文 `pstack/skills/poteto-help/references/recipes.md`](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/skills/poteto-help/references/recipes.md) · 源码版本 `37d9c327ff9d`
 > 操作指令和工具要求译自该版本原文。示例代码、配置键及代码块内注释保留原文；实际执行请使用仓库源文件。
 <!-- /provenance -->
 
@@ -12,6 +12,7 @@
 - `/poteto-mode 阅读 <thread>，用自己的话和日常语言复述本质问题。`
 - `/in-your-own-words <long or messy ask>`
 - `/sharpen <the prompt you're about to send>`
+- `/reframe <用自己的话描述你正在构建什么>`
 - `/poteto-mode 调查 <symptom> 原因，给已知事实、所用数据、最佳假设，先不改代码。`
 - `用 /how 理解 <subsystem>，再 /why 查为何近期损坏。`
 - `/recall 上周 <topic> 的工作，再读 <issue>。`
@@ -39,6 +40,7 @@
 ## 审阅交付
 
 - `/interrogate 审整个分支，保持审慎，先不改，无真实缺陷回归不挑小毛病。` 也读 Dropped。
+- `/no-prose <目录或仓库>` 审查面向代理的 Markdown，将可执行规则转为代码和 lint，通过盲法消融删减其余内容。
 - `/create-formal-verification-skill 证明 <module> 中 <property>，即使 <steps> 交错重试。` 之后相关合并重构运行 `/maintain-formal-verification-skill`。
 - `/swarm 按检查脚本检查 <dir> 每包，每包一代理，一份报告。`
 - `/poteto-mode 开 PR，小而有序提交，正文附证据。`
