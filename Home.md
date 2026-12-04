@@ -1,10 +1,10 @@
 # pstack 中文文档
 
-本 Wiki 收录 `pstack/` 下全部 **63 个技能**、**35 份配套 Markdown 文档**，以及 pstack README，共 **99 份当前源文档**的简体中文译文。
+本 Wiki 收录 `pstack/` 下全部 **63 个技能**、**35 份配套 Markdown 文档**，**11 篇使用指南**，以及 pstack README，共 **110 份当前源文档**的简体中文译文。
 
 对应源码版本 `37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98`，于 2026-12-04 核对。覆盖常规技能、24 个原则技能和 Benny 自动化中的 3 个操作技能，包含操作流程、提示词和参考材料。脚本、测试语料及生成的适配副本不重复翻译。
 
-每页注明原文路径和版本。命令、参数、配置键、代码示例及代码块内注释保留原文；自然语言示例提示词译为中文。指令与模型名称均来自此版本。未收录的普通指南和脚本链接指向固定版本源码。
+每页注明原文路径和版本。命令、参数、配置键、代码示例及代码块内注释保留原文；自然语言示例提示词译为中文。指令与模型名称均来自此版本。使用指南已全部翻译；未收录的适配说明和脚本链接指向固定版本源码。
 
 ## 入门
 
@@ -12,6 +12,20 @@
 - [Poteto 帮助](https://github.com/duo2530/plugins/wiki/Poteto-help)
 - [配置 pstack](https://github.com/duo2530/plugins/wiki/Setup-pstack)
 - [Poteto 模式](https://github.com/duo2530/plugins/wiki/Poteto-mode)
+
+## 使用指南
+
+- [pstack 使用指南](https://github.com/duo2530/plugins/wiki/Guide)
+- [安装与模型配置](https://github.com/duo2530/plugins/wiki/Guide-setup)
+- [用 Poteto 模式组织任务](https://github.com/duo2530/plugins/wiki/Guide-poteto-mode)
+- [修改前理解代码](https://github.com/duo2530/plugins/wiki/Guide-understand)
+- [编码前设计方案](https://github.com/duo2530/plugins/wiki/Guide-design)
+- [实现与清理改动](https://github.com/duo2530/plugins/wiki/Guide-build-and-clean)
+- [验证结果与交付 PR](https://github.com/duo2530/plugins/wiki/Guide-verify-and-ship)
+- [通宵自主执行与并行项目](https://github.com/duo2530/plugins/wiki/Guide-overnight)
+- [用工程原则引导代理](https://github.com/duo2530/plugins/wiki/Guide-principles)
+- [个性化模式与技能维护](https://github.com/duo2530/plugins/wiki/Guide-make-it-yours)
+- [常用提示词与常见误区](https://github.com/duo2530/plugins/wiki/Guide-recipes-and-pitfalls)
 
 ## 工作流与工具技能
 

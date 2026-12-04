@@ -44,7 +44,7 @@ Claude Code 安装的是仓库根目录 [`harness/pstack/`](https://github.com/d
 1. 运行 [`/setup-pstack`](https://github.com/duo2530/plugins/wiki/Setup-pstack)，选择推理预算和模型。
 2. 处理需要严谨性的任务时，使用 [`/poteto-mode`](https://github.com/duo2530/plugins/wiki/Poteto-mode)。
 
-初次使用可阅读 [pstack 指南](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/docs/guide/README.md)，从设置、提示词、验证到通宵执行，完成第一个真实任务。遇到困难或不确定技能选择时，询问 [`/poteto-help`](https://github.com/duo2530/plugins/wiki/Poteto-help)。
+初次使用可阅读 [pstack 使用指南](https://github.com/duo2530/plugins/wiki/Guide)，从设置、提示词、验证到通宵执行，完成第一个真实任务。遇到困难或不确定技能选择时，询问 [`/poteto-help`](https://github.com/duo2530/plugins/wiki/Poteto-help)。
 
 其他技能按场景使用，模式技能会按需调用。默认情况下，功能、重构、缺陷修复、性能和持续指标优化等代码委派任务，以及文字和判断，都交给 xhigh 级别的 Opus 5.5。任何角色都不得超过 xhigh。评审组合之外，只有你指定 Fable 5.2，或同一任务说明的两次 Opus 5.5 运行都失败后，才使用它。默认评审组合是 Fable 5.2、Opus 5.5 与 Gemini 4 Neon。可通过 [`/setup-pstack`](https://github.com/duo2530/plugins/wiki/Setup-pstack) 调整。
 

@@ -81,3 +81,17 @@
 - [No prose：审查代理文档](https://github.com/duo2530/plugins/wiki/No-prose)
 - [Reframe：专业术语](https://github.com/duo2530/plugins/wiki/Reframe)
 - [Poteto 工作者规则](https://github.com/duo2530/plugins/wiki/Poteto-mode-worker)
+
+**使用指南**
+
+- [pstack 使用指南](https://github.com/duo2530/plugins/wiki/Guide)
+- [安装与模型配置](https://github.com/duo2530/plugins/wiki/Guide-setup)
+- [用 Poteto 模式组织任务](https://github.com/duo2530/plugins/wiki/Guide-poteto-mode)
+- [修改前理解代码](https://github.com/duo2530/plugins/wiki/Guide-understand)
+- [编码前设计方案](https://github.com/duo2530/plugins/wiki/Guide-design)
+- [实现与清理改动](https://github.com/duo2530/plugins/wiki/Guide-build-and-clean)
+- [验证结果与交付 PR](https://github.com/duo2530/plugins/wiki/Guide-verify-and-ship)
+- [通宵自主执行与并行项目](https://github.com/duo2530/plugins/wiki/Guide-overnight)
+- [用工程原则引导代理](https://github.com/duo2530/plugins/wiki/Guide-principles)
+- [个性化模式与技能维护](https://github.com/duo2530/plugins/wiki/Guide-make-it-yours)
+- [常用提示词与常见误区](https://github.com/duo2530/plugins/wiki/Guide-recipes-and-pitfalls)

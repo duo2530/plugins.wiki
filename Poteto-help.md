@@ -35,7 +35,7 @@ disable-model-invocation: true
 2. [`/setup-pstack`](https://github.com/duo2530/plugins/wiki/Setup-pstack) 选预算与角色模型，写对新聊天生效的规则。项目尚无验证和形式化验证技能时，各提议生成一次。
 3. 用 `/poteto-mode`、目标、能通过或失败的完成检查开始真实任务。
 
-安装本身不改变行为，须调用技能。只有 `/setup-pstack` 会按自然语言自动加载。详见 [README](https://github.com/duo2530/plugins/wiki/README)、[指南第 1 页](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/docs/guide/01-setup.md)。按 [提示词指南](https://github.com/duo2530/plugins/wiki/Poteto-help-references-prompting) 帮用户组织首次任务。
+安装本身不改变行为，须调用技能。只有 `/setup-pstack` 会按自然语言自动加载。详见 [README](https://github.com/duo2530/plugins/wiki/README)、[安装与模型配置](https://github.com/duo2530/plugins/wiki/Guide-setup)。按 [提示词指南](https://github.com/duo2530/plugins/wiki/Poteto-help-references-prompting) 帮用户组织首次任务。
 
 成本来自额外子代理与评审组合。重跑配置可选更小预算、便宜模型；`auto`、`inherit-parent` 用聊天模型，聊天用 Auto 或便宜模型时可省 token。评审列表每项一个子代理，缩短即减少。严谨任务才用模式。
 
@@ -43,7 +43,7 @@ pstack 为 Cursor 构建，也可在 Claude Code 用 `/plugin marketplace add cu
 
 ## 开始任务
 
-`/poteto-mode` 匹配流程、把步骤复制到待办并按需调用技能。好提示词写目标和完成判断，不手列技能顺序，以免删减、重排流程。帮助写之前读 [prompting.md](https://github.com/duo2530/plugins/wiki/Poteto-help-references-prompting)，示例见[指南第 2 页](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/docs/guide/02-poteto-mode.md)。
+`/poteto-mode` 匹配流程、把步骤复制到待办并按需调用技能。好提示词写目标和完成判断，不手列技能顺序，以免删减、重排流程。帮助写之前读 [prompting.md](https://github.com/duo2530/plugins/wiki/Poteto-help-references-prompting)，示例见[用 Poteto 模式组织任务](https://github.com/duo2530/plugins/wiki/Guide-poteto-mode)。
 
 - Enter 只把技能附到一条消息，随后会淡出上下文。
 - Mac Option+Enter、Windows Alt+Enter，或技能项 Use as Mode，启用 Custom Mode，每轮保留直到退出，又不影响普通聊天。
@@ -106,11 +106,11 @@ pstack 为 Cursor 构建，也可在 Claude Code 用 `/plugin marketplace add cu
 
 流程是模式内的步骤列表，不是技能，没有斜杠命令。描述任务即可选择，也可用“babysit this pr”“check on pr 123”选择 Babysit，仅到可合并，不默认合并；“land the stack”选 Shipping；“take over this branch”选 Session pickup；“pause safely”选 Pause safely；“full autopilot on this queue”选全自动，“autopilot, don't merge”选只构建；“run the eval playbook”选 Eval。
 
-未开启模式时，相同短语可能调用 Cursor 自身技能。完整清单见 [`poteto-mode`](https://github.com/duo2530/plugins/wiki/Poteto-mode)，PR 相关见[指南第 6 页](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/docs/guide/06-verify-and-ship.md)。
+未开启模式时，相同短语可能调用 Cursor 自身技能。完整清单见 [`poteto-mode`](https://github.com/duo2530/plugins/wiki/Poteto-mode)，PR 相关见[验证结果与交付 PR](https://github.com/duo2530/plugins/wiki/Guide-verify-and-ship)。
 
 pstack 无规划技能，可配合 Plan Mode。跨阶段或依赖 PR 的计划使用 [Multi-phase plan](https://github.com/duo2530/plugins/wiki/Poteto-mode-playbooks-multi-phase-plan)，只写计划、不实现。设计问题先用 Prototype 或 architect 在代码中确定。
 
-原则是单规则技能，模式会读并引用，用户通常按名称引导，例如“apply prove it works，展示真实结果”。也可输入 `/principle-<name>` 按需加载。[指南第 8 页](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/docs/guide/08-principles.md) 有清单。
+原则是单规则技能，模式会读并引用，用户通常按名称引导，例如“apply prove it works，展示真实结果”。也可输入 `/principle-<name>` 按需加载。[用工程原则引导代理](https://github.com/duo2530/plugins/wiki/Guide-principles) 有清单。
 
 ## 修正异常执行
 
@@ -122,14 +122,14 @@ pstack 无规划技能，可配合 Plan Mode。跨阶段或依赖 PR 的计划�
 | 花费超预期 | 参考设置节成本说明。 |
 | 技能没自动加载 | 只有 setup 自动按自然语言加载，其他须直接调用或由模式分流，模式不调用全部技能。 |
 | 并行覆盖文件 | 独立工作树，或各自机器的云代理。 |
-| 通宵忙却无成果 | loop 需要可通过或失败的检查，不是时长，见[第 7 页](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/docs/guide/07-overnight.md)。 |
+| 通宵忙却无成果 | loop 需要可通过或失败的检查，不是时长，见[通宵自主执行与并行项目](https://github.com/duo2530/plugins/wiki/Guide-overnight)。 |
 | 以构建通过宣称成功 | 要真实命令、流程、存储值、性能资料，应用 prove-it-works。 |
 
-偏离时用 [提示词指南](https://github.com/duo2530/plugins/wiki/Poteto-help-references-prompting) 的短句纠偏；更多见[第 10 页](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/docs/guide/10-recipes-and-pitfalls.md)。
+偏离时用 [提示词指南](https://github.com/duo2530/plugins/wiki/Poteto-help-references-prompting) 的短句纠偏；更多见[常用提示词与常见误区](https://github.com/duo2530/plugins/wiki/Guide-recipes-and-pitfalls)。
 
 ## 个性化
 
-`/automate-me` 从个人历史生成模式；`/reflect` 提炼本轮经验，由用户批准修改；`/poteto-mode write a skill for <workflow>` 走编写流程，评测流程盲测改动。失效技能单独 PR 修，不混进功能。详见[第 9 页](https://github.com/duo2530/plugins/blob/37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98/pstack/docs/guide/09-make-it-yours.md)。
+`/automate-me` 从个人历史生成模式；`/reflect` 提炼本轮经验，由用户批准修改；`/poteto-mode write a skill for <workflow>` 走编写流程，评测流程盲测改动。失效技能单独 PR 修，不混进功能。详见[个性化模式与技能维护](https://github.com/duo2530/plugins/wiki/Guide-make-it-yours)。
 
 ## 回复
 
