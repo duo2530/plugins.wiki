@@ -154,27 +154,6 @@
 
 - [references/patterns.md](https://github.com/duo2530/plugins/wiki/Typescript-best-practices-references-patterns)
 
-## 原翻译 Issue 对照
-
-| Issue | 译文 |
-|---|---|
-| [#1](https://github.com/duo2530/plugins/issues/1) | [README](https://github.com/duo2530/plugins/wiki/README) |
-| [#3](https://github.com/duo2530/plugins/issues/3) | [Why](https://github.com/duo2530/plugins/wiki/Why) |
-| [#4](https://github.com/duo2530/plugins/issues/4) | [TDD](https://github.com/duo2530/plugins/wiki/TDD) |
-| [#5](https://github.com/duo2530/plugins/issues/5) | [Recall](https://github.com/duo2530/plugins/wiki/Recall) |
-| [#6](https://github.com/duo2530/plugins/issues/6) | [Sharpen](https://github.com/duo2530/plugins/wiki/Sharpen) |
-| [#7](https://github.com/duo2530/plugins/issues/7) | [Show-me-your-work](https://github.com/duo2530/plugins/wiki/Show-me-your-work) |
-| [#8](https://github.com/duo2530/plugins/issues/8) | [Statechart](https://github.com/duo2530/plugins/wiki/Statechart) |
-| [#9](https://github.com/duo2530/plugins/issues/9) | [Swarm](https://github.com/duo2530/plugins/wiki/Swarm) |
-| [#10](https://github.com/duo2530/plugins/issues/10) | [Teach](https://github.com/duo2530/plugins/wiki/Teach) |
-| [#11](https://github.com/duo2530/plugins/issues/11) | [Technical-writing](https://github.com/duo2530/plugins/wiki/Technical-writing) |
-| [#12](https://github.com/duo2530/plugins/issues/12) | [Unslop](https://github.com/duo2530/plugins/wiki/Unslop) |
-| [#13](https://github.com/duo2530/plugins/issues/13) | [Create-verification-skill](https://github.com/duo2530/plugins/wiki/Create-verification-skill) |
-
-## 本次同步
-
-基准 `bf0c7cd80abdbf7fe47b634978a7d1b4071f71a7` → 当前 `37d9c327ff9dc3a3bb7cbbea3b2fe91895751c98`。新增 3 份译文，修订 50 份源文档对应内容，沿用 46 份未变更译文，上游已删除的 22 份旧译文页面已全部删除。
-
 ## 维护
 
 上游删除源文件时，同步删除对应译文页面及目录链接，不保留历史译文。
